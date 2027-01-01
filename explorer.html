@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyLab Data &amp; Trajectories Explorer</title>
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<nav class="site-nav wide">
+  <div class="site-nav-inner">
+    <a class="nav-brand" href="index.html">TinyLab <span>Data &amp; Trajectories Explorer</span></a>
+    <div class="nav-links">
+      <a href="index.html">Overview</a>
+      <a href="index.html#leaderboard">Leaderboard</a>
+      <a href="explorer.html" class="active">Trajectories</a>
+    </div>
+  </div>
+</nav>
+
+<div class="split-shell">
+  <aside class="side-panel">
+    <div class="side-head">
+      <input id="world-search" type="text" placeholder="Filter 25 worlds (e.g. NET, Biology, Chem)...">
+      <div style="margin-top:0.55rem;display:flex;flex-wrap:wrap;gap:4px;" id="side-disc-pills"></div>
+    </div>
+    <ul class="side-list" id="world-list"></ul>
+  </aside>
+
+  <main class="main-stage" id="explorer-stage">
+    <div class="stage-card">Loading 25-world archived trajectories...</div>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lb-close" aria-label="Close">&times;</button>
+  <img id="lb-img" src="" alt="">
+  <div class="lightbox-cap" id="lb-cap"></div>
+</div>
+
+<script>
+(async function () {
+  const data = await (await fetch("static/data/site_data.json")).json();
+  const ICONS = {
+    "gpt-6.3-astra": "static/images/icons/openai.png",
+    "gpt-6.2-sol": "static/images/icons/openai.png",
+    "gemini-4-neon": "static/images/icons/google-gemini.png",
+    "claude-opus-5.5": "static/images/icons/anthropic-claude.png",
+    "qwen4-max": "static/images/icons/alibaba-qwen.png",
+    "kimi-k3.1-pro": "static/images/icons/moonshot-kimi.png",
+    "deepseek-v4.1-flash": "static/images/icons/deepseek.png",
+    "minimax-m4": "static/images/icons/minimax.png",
+    "glm-5.4": "static/images/icons/zhipu-glm.png",
+    "hy4": "static/images/icons/tencent-hunyuan.png",
+  };
+
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbCap = document.getElementById("lb-cap");
+  function openLB(src, cap) { lbImg.src = src; lbCap.textContent = cap || ""; lb.classList.add("open"); }
+  document.getElementById("lb-close").onclick = () => lb.classList.remove("open");
+  lb.onclick = (e) => { if (e.target === lb) lb.classList.remove("open"); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+
+  const casesByFam = Object.fromEntries(data.cases.map((c) => [c.family, c]));
+  const worldsByCode = Object.fromEntries(data.worlds.map((w) => [w.code, w]));
+
+  const urlW = new URLSearchParams(location.search).get("world");
+  let activeCode = (urlW && worldsByCode[urlW.toUpperCase()]) ? urlW.toUpperCase() : "NET";
+  let discFilter = "all";
+  let statusFilter = "all";
+  let query = "";
+
+  const DISCS = [
+    ["all", "All"], ["A_Math", "Math"], ["B_Physics", "Phys"],
+    ["C_Chemistry", "Chem"], ["D_Biology", "Bio"], ["E_Earth", "Earth"], ["F_Economics", "Econ"]
+  ];
+  const pillsWrap = document.getElementById("side-disc-pills");
+  function renderDiscPills() {
+    pillsWrap.innerHTML = DISCS.map(([k, lbl]) =>
+      `<button class="seg-btn ${discFilter === k ? "active" : ""}" style="padding:2px 7px;font-size:0.71rem;border:1px solid var(--rule);" data-d="${k}">${lbl}</button>`
+    ).join("");
+    pillsWrap.querySelectorAll("button").forEach((b) => {
+      b.onclick = () => { discFilter = b.dataset.d; renderDiscPills(); renderList(); };
+    });
+  }
+
+  function renderList() {
+    const ul = document.getElementById("world-list");
+    const q = query.trim().toLowerCase();
+    const items = data.worlds.filter((w) => {
+      if (discFilter !== "all" && w.disc !== discFilter) return false;
+      if (q && !(`${w.code} ${w.title} ${w.disc_short} ${w.desc}`).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    ul.innerHTML = items.map((w) => `
+      <li class="side-item ${w.code === activeCode ? "active" : ""}" data-code="${w.code}">
+        <div class="si-top"><span>${w.code} &middot; ${w.disc_short}</span><span>Astra ${w.astra.toFixed(0)}%</span></div>
+        <div class="si-sub">${w.title} &middot; CD ${w.pooled_d}/${w.pooled_t}</div>
+      </li>
+    `).join("");
+    ul.querySelectorAll(".side-item").forEach((li) => {
+      li.onclick = () => {
+        activeCode = li.dataset.code;
+        history.replaceState(null, "", `?world=${activeCode}`);
+        renderList();
+        renderStage();
+      };
+    });
+  }
+
+  function fmtCtrl(obj) {
+    if (!obj) return "{}";
+    return Object.entries(obj).map(([k, v]) => `${k}: ${typeof v === "number" ? Number(v).toFixed(3) : v}`).join(", ");
+  }
+
+  function renderStage() {
+    const w = worldsByCode[activeCode];
+    const c = casesByFam[activeCode];
+    const stage = document.getElementById("explorer-stage");
+    if (!w || !c) return;
+
+    const scoreRows = (c.all_scores || []).map((s) => {
+      const cls = s.s4 ? "pass" : (s.cd ? "cd" : "fail");
+      const lbl = s.s4 ? "PASS" : (s.cd ? "CD" : (s.err ? "ERR" : "FAIL"));
+      return `<tr>
+        <td><span class="mcell"><img src="${ICONS[s.id] || ""}" alt="">${s.label}</span></td>
+        <td><span class="pill ${cls}">${lbl}</span></td>
+        <td>${s.s1 ? "✓" : "✗"}</td>
+        <td>${s.s2 ? "✓" : "✗"}</td>
+        <td>${s.ever_cd ? "Yes" : "No"}</td>
+        <td>${s.turns}</td>
+        <td>${s.previews_used}</td>
+        <td>${s.wall_sec ? s.wall_sec.toFixed(1) + "s" : "—"}</td>
+        <td style="font-size:0.72rem;color:var(--muted);">${s.err || "—"}</td>
+      </tr>`;
+    }).join("");
+
+    const trajEntries = Object.entries(c.trajectories || {}).filter(([mid, tr]) => {
+      if (statusFilter === "pass") return tr.reward >= 1;
+      if (statusFilter === "cd") return !!tr.cd;
+      if (statusFilter === "fail") return tr.reward < 1 && !tr.cd;
+      return true;
+    });
+
+    const trajCards = trajEntries.map(([mid, tr]) => {
+      const badgeCls = tr.reward >= 1 ? "pass" : (tr.cd ? "cd" : "fail");
+      const badgeTxt = tr.reward >= 1 ? "STRICT PASS (T✓ P✓)" : (tr.cd ? "COLLATERAL DAMAGE (T✓ P✗)" : (tr.err ? "ERROR / NO SUBMIT" : "FAIL"));
+      const steps = tr.steps || [];
+      const stepsHtml = steps.length
+        ? steps.map((st) => {
+            const sCls = st.pass ? "pass" : (st.cd ? "cd" : "fail");
+            const sTxt = st.pass ? "Pass" : (st.cd ? "CD (T✓ P✗)" : `T${st.s1 ? "✓" : "✗"} P${st.s2 ? "✓" : "✗"}`);
+            return `<div class="traj-step">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.76rem;font-weight:700;">
+                <span>${st.stage}</span>
+                <span class="pill ${sCls}">${sTxt}</span>
+              </div>
+              <img src="${st.img}" alt="${tr.label} ${st.stage}" data-lb="${c.task_id} · ${tr.label} · ${st.stage} (${sTxt})">
+              <div class="traj-ctrl">${fmtCtrl(st.controls)}</div>
+            </div>`;
+          }).join("")
+        : `<div style="grid-column:1/-1;padding:0.75rem 0.9rem;background:var(--tint);border:1px dashed var(--rule);font-size:0.81rem;color:var(--muted);">
+            No visual preview or submission file produced by <b>${tr.label}</b> on <code>${c.task_id}</code> (${tr.turns} turns &middot; ${tr.wall_sec ? tr.wall_sec.toFixed(1) + "s" : "—"}${tr.err ? " &middot; " + tr.err : ""}). Scene remained at initial fault state (u = 0).
+          </div>`;
+      return `<div class="traj-model-card">
+        <div class="traj-model-head">
+          <span class="mcell"><img src="${ICONS[mid] || ""}" alt=""><b>${tr.label}</b> &nbsp;<span class="pill ${badgeCls}">${badgeTxt}</span></span>
+          <span style="font-size:0.78rem;color:var(--muted);">${tr.turns} turns &middot; ${steps.length} snapshots &middot; ${tr.wall_sec ? tr.wall_sec.toFixed(1) + "s" : "—"}</span>
+        </div>
+        <div class="traj-steps">${stepsHtml}</div>
+      </div>`;
+    }).join("") || `<div class="stage-card" style="color:var(--muted);font-size:0.85rem;">No models match this status filter on ${c.task_id}.</div>`;
+
+    stage.innerHTML = `
+      <div class="stage-card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.5rem;">
+          <h2 class="sec-title" style="margin:0;">${w.code} &middot; ${w.title} <span style="font-weight:500;color:var(--muted);font-size:0.9rem;">(${c.task_id} &middot; ${c.difficulty})</span></h2>
+          <span style="font-size:0.8rem;color:var(--muted);">${w.disc_short} &middot; ${w.cohort} &middot; ${w.controls} &middot; Pooled CD: <b>${w.pooled_d}/${w.pooled_t}</b></span>
+        </div>
+        <p class="lead" style="margin-bottom:0.75rem;font-size:0.91rem;">${w.desc}</p>
+        <div style="font-size:0.78rem;color:var(--muted);margin-bottom:0.9rem;">
+          <b>Oracle Controls:</b> <code style="font-size:0.75rem;">${fmtCtrl(c.oracle_controls)}</code>
+        </div>
+        <div class="stage-grid-2">
+          <div class="traj-step">
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;"><span>Initial Scene (u = 0)</span><span class="pill neu">Fault State</span></div>
+            <img style="height:230px;" src="${c.init_img}" alt="Initial" data-lb="${c.task_id} · Initial Fault State">
+          </div>
+          <div class="traj-step">
+            <div style="display:flex;justify-content:space-between;font-size:0.8rem;font-weight:700;"><span>Verified Oracle State</span><span class="pill pass">T✓ P✓ (Strict Pass)</span></div>
+            <img style="height:230px;" src="${c.oracle_img}" alt="Oracle" data-lb="${c.task_id} · Verified Oracle Solution">
+          </div>
+        </div>
+      </div>
+
+      <div class="stage-card">
+        <h3 class="sec-title" style="font-size:0.98rem;">All 10 Frontier Models on ${c.task_id} (100-Turn Protocol)</h3>
+        <div class="table-wrap">
+          <table class="lb">
+            <thead><tr><th>Model</th><th>Verdict</th><th>Target T</th><th>Pres. P</th><th>Ever CD</th><th>Turns</th><th>Previews</th><th>Wall</th><th>Error</th></tr></thead>
+            <tbody>${scoreRows}</tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.6rem;margin:0.4rem 0 0.75rem;">
+        <h3 class="sec-title" style="font-size:1.02rem;margin:0;">Multi-Step Visual Preview Trajectories &mdash; All 10 Frontier Models (Preview 1 &rarr; Preview 3 &rarr; Final Commit)</h3>
+        <div class="seg-group" id="traj-status-filter">
+          <button class="seg-btn ${statusFilter === "all" ? "active" : ""}" data-sf="all">All 10</button>
+          <button class="seg-btn ${statusFilter === "pass" ? "active" : ""}" data-sf="pass">Pass</button>
+          <button class="seg-btn ${statusFilter === "cd" ? "active" : ""}" data-sf="cd">CD</button>
+          <button class="seg-btn ${statusFilter === "fail" ? "active" : ""}" data-sf="fail">Fail / Err</button>
+        </div>
+      </div>
+      ${trajCards}
+    `;
+
+    stage.querySelectorAll("#traj-status-filter .seg-btn").forEach((b) => {
+      b.onclick = () => { statusFilter = b.dataset.sf; renderStage(); };
+    });
+    stage.querySelectorAll("img[data-lb]").forEach((img) => {
+      img.onclick = () => openLB(img.src, img.dataset.lb);
+    });
+  }
+
+  document.getElementById("world-search").addEventListener("input", (e) => {
+    query = e.target.value;
+    renderList();
+  });
+
+  renderDiscPills();
+  renderList();
+  renderStage();
+})();
+</script>
+</body>
+</html>
