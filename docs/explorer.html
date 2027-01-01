@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TinyLab &middot; Outputs, Prompts &amp; Agent Trajectories Explorer</title>
+<title>TinyLab &middot; All 450 Scenes &times; 10 Models (4,500 Full Trajectories)</title>
 <link rel="stylesheet" href="static/css/style.css">
 <style>
 :root {
@@ -42,7 +42,7 @@ body { background: var(--paper); font-size: 13.5px; }
 .h-btn.accent-outline { border-color: var(--accent); color: var(--accent); }
 .h-btn.accent-outline:hover { background: var(--accent); color: #fff; }
 
-/* Discipline strip */
+/* World strip (scrollable BDFE task-strip) */
 .task-strip-wrap { background: var(--tint); border-bottom: 1px solid var(--rule-soft); }
 .task-strip {
   max-width: 1480px; margin: 0 auto; padding: 6px 1.5rem;
@@ -50,13 +50,13 @@ body { background: var(--paper); font-size: 13.5px; }
 }
 .t-tab {
   flex: none; border: 1px solid var(--rule); background: var(--paper); color: var(--body);
-  padding: 5px 11px; font-family: inherit; font-size: 0.78rem; font-weight: 600; cursor: pointer;
-  display: inline-flex; align-items: baseline; gap: 5px; transition: background .12s, color .12s;
+  padding: 4px 9px; font-family: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+  display: inline-flex; align-items: baseline; gap: 4px; transition: background .12s, color .12s;
 }
 .t-tab + .t-tab { border-left: none; }
 .t-tab:hover { background: var(--tint); color: var(--ink); }
 .t-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
-.t-tab small { font-weight: 400; font-size: 0.69rem; opacity: 0.72; }
+.t-tab small { font-weight: 400; font-size: 0.67rem; opacity: 0.72; }
 
 /* Matrix view */
 .page-shell { max-width: 1480px; margin: 0 auto; padding: 14px 1.5rem 28px; }
@@ -70,7 +70,7 @@ body { background: var(--paper); font-size: 13.5px; }
 .ldot.fail { background: var(--copper); } .ldot.err { background: #9aa3ae; }
 
 .mat-scroll {
-  overflow: auto; max-height: calc(100vh - 205px);
+  overflow: auto; max-height: calc(100vh - 215px);
   border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink);
   border-left: 1px solid var(--rule-soft); border-right: 1px solid var(--rule-soft);
   background: var(--paper);
@@ -83,25 +83,26 @@ table.mat th {
 }
 table.mat th.sticky-col, table.mat td.sticky-col {
   position: sticky; left: 0; z-index: 6; background: var(--paper);
-  border-right: 1px solid var(--rule); text-align: left; min-width: 235px; padding: 6px 10px;
+  border-right: 1px solid var(--rule); text-align: left; min-width: 230px; padding: 5px 10px;
 }
 table.mat th.sticky-col { z-index: 10; }
-table.mat td { border-bottom: 1px solid var(--rule-soft); border-right: 1px solid var(--rule-soft); padding: 4px; text-align: center; }
+table.mat td { border-bottom: 1px solid var(--rule-soft); border-right: 1px solid var(--rule-soft); padding: 3px 4px; text-align: center; }
 table.mat tbody tr:hover td.sticky-col { background: var(--tint); }
 .m-col-head { display: inline-flex; align-items: center; justify-content: center; gap: 5px; font-size: 0.74rem; white-space: nowrap; }
 .m-col-head img { width: 14px; height: 14px; object-fit: contain; flex: none; }
 .c-btn {
-  width: 100%; min-height: 29px; border: 1px solid transparent; cursor: pointer;
-  font-family: inherit; font-size: 0.72rem; font-weight: 700;
-  display: flex; align-items: center; justify-content: center; gap: 4px; padding: 3px 5px;
+  width: 100%; min-height: 27px; border: 1px solid transparent; cursor: pointer;
+  font-family: inherit; font-size: 0.71rem; font-weight: 700;
+  display: flex; align-items: center; justify-content: center; gap: 4px; padding: 2px 4px;
   transition: border-color .1s, transform .08s;
 }
 .c-btn:hover { border-color: var(--ink); transform: scale(1.02); }
-.c-btn small { font-weight: 500; opacity: 0.8; font-size: 0.67rem; }
+.c-btn small { font-weight: 500; opacity: 0.8; font-size: 0.66rem; }
 .c-pass { background: var(--jade-bg); color: var(--jade); }
 .c-cd { background: var(--warn-bg); color: var(--warn); }
 .c-fail { background: var(--copper-bg); color: var(--copper); }
 .c-err { background: var(--tint); color: var(--muted); }
+.star { color: #c27a1a; font-weight: 800; }
 
 /* Inspector Layout */
 .insp-shell {
@@ -126,13 +127,13 @@ table.mat tbody tr:hover td.sticky-col { background: var(--tint); }
 .sb-nav button:hover { background: var(--tint); }
 
 .tgt-row {
-  padding: 7px 11px; border-bottom: 1px solid var(--rule-soft); cursor: pointer;
+  padding: 6px 11px; border-bottom: 1px solid var(--rule-soft); cursor: pointer;
   display: flex; justify-content: space-between; align-items: center; gap: 6px;
 }
 .tgt-row:hover { background: var(--tint); }
 .tgt-row.active { background: var(--tint); border-left: 2.5px solid var(--ink); padding-left: 8.5px; }
-.tgt-id { font-weight: 700; color: var(--ink); font-size: 0.8rem; }
-.tgt-sub { font-size: 0.7rem; color: var(--muted); display: block; margin-top: 1px; }
+.tgt-id { font-weight: 700; color: var(--ink); font-size: 0.79rem; }
+.tgt-sub { font-size: 0.69rem; color: var(--muted); display: block; margin-top: 1px; }
 .tgt-cnt { font-size: 0.7rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tgt-cnt.good { color: var(--jade); }
 
@@ -219,7 +220,6 @@ table.mat tbody tr:hover td.sticky-col { background: var(--tint); }
 .kv-v.bad { color: var(--copper); }
 .kv-v.warn { color: var(--warn); }
 
-/* Controls diff table */
 table.ctrl-tbl { width: 100%; border-collapse: collapse; font-size: 0.76rem; font-family: var(--mono); }
 table.ctrl-tbl th, table.ctrl-tbl td { padding: 5px 8px; border-bottom: 1px solid var(--rule-soft); text-align: left; }
 table.ctrl-tbl th { background: var(--tint); font-family: inherit; font-weight: 700; color: var(--ink); }
@@ -285,11 +285,11 @@ pre.raw {
 
 <nav class="site-nav wide">
   <div class="site-nav-inner">
-    <a class="nav-brand" href="index.html">TinyLab <span>Outputs, Prompts &amp; Trajectories</span></a>
+    <a class="nav-brand" href="index.html">TinyLab <span>Outputs, Prompts &amp; Full Trajectories</span></a>
     <div class="nav-links">
       <a href="index.html">Overview</a>
       <a href="index.html#leaderboard">Leaderboard</a>
-      <a href="explorer.html" class="active">Trajectories</a>
+      <a href="explorer.html" class="active">Trajectories (4,500)</a>
     </div>
   </div>
 </nav>
@@ -298,10 +298,17 @@ pre.raw {
   <div class="exp-toolbar-inner">
     <div class="tb-left">
       <h1>Outputs, Prompts &amp; Agent Trajectories</h1>
-      <span class="tb-stat" id="global-stats">Loading 25 worlds &times; 10 models...</span>
+      <span class="tb-stat" id="global-stats">Loading 450 scenes &times; 10 models (4,500 trajectories)...</span>
     </div>
     <div class="tb-right">
-      <input id="search-box" class="search-in" type="text" placeholder="Filter world or scene (e.g. NET, MIC_103)">
+      <input id="search-box" class="search-in" type="text" placeholder="Search scene/world (e.g. NET_113, hard)">
+      <div class="seg-group" id="diff-seg">
+        <button class="seg-btn active" data-diff="all">All</button>
+        <button class="seg-btn" data-diff="flagship">&#9733; 25 Showcases</button>
+        <button class="seg-btn" data-diff="moderate">Mod</button>
+        <button class="seg-btn" data-diff="hard">Hard</button>
+        <button class="seg-btn" data-diff="extreme">Ext</button>
+      </div>
       <div class="seg-group" id="mode-seg">
         <button class="seg-btn active" data-mode="matrix">Matrix</button>
         <button class="seg-btn" data-mode="inspector">Inspector</button>
@@ -311,21 +318,22 @@ pre.raw {
 </div>
 
 <div class="task-strip-wrap">
-  <div class="task-strip" id="disc-bar"></div>
+  <div class="task-strip" id="world-bar"></div>
 </div>
 
 <!-- MATRIX VIEW -->
 <div class="page-shell" id="view-matrix">
   <div class="mat-bar">
     <div>
-      <span class="mat-title" id="mat-title">All 25 Pure Synthetic Worlds &times; 10 Frontier Models</span>
-      <span class="mat-sub" id="mat-sub">100-Turn / 30-Min Protocol &middot; K = 3 Score-Free Visual Previews</span>
+      <span class="mat-title" id="mat-title"></span>
+      <span class="mat-sub" id="mat-sub"></span>
     </div>
     <div class="legend">
       <span><i class="ldot pass"></i>Strict Pass (T&#10003; P&#10003;)</span>
       <span><i class="ldot cd"></i>Collateral Damage (T&#10003; P&#10007;)</span>
       <span><i class="ldot fail"></i>Fail</span>
       <span><i class="ldot err"></i>Err / Timeout</span>
+      <span>&bull; <b class="star">&#9733;</b> Full P1&ndash;P3/Final diagrams</span>
       <span>&bull; &ldquo;&#9889;&rdquo; Full multi-turn trajectory</span>
       <span style="color:var(--accent);font-weight:600;">Click any cell to inspect &rarr;</span>
     </div>
@@ -351,7 +359,7 @@ pre.raw {
   <main class="main-col">
     <div class="tgt-head">
       <div>
-        <h2 id="insp-tgt-title">Select a world</h2>
+        <h2 id="insp-tgt-title">Select a scene</h2>
         <div class="sub" id="insp-tgt-meta"></div>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -447,30 +455,24 @@ pre.raw {
     ["glm-5.4", "GLM-5.4"],
     ["hy4", "HY4"],
   ];
-  const DISCS = [
-    ["all", "All 25 Worlds", "25"],
-    ["A_Math", "A. Mathematics", "6"],
-    ["B_Physics", "B. Physics", "6"],
-    ["C_Chemistry", "C. Chemistry", "5"],
-    ["D_Biology", "D. Biology", "3"],
-    ["E_Earth", "E. Earth & Astro", "3"],
-    ["F_Economics", "F. Economics", "2"],
-  ];
 
   const S = {
     site: null,
+    matrix: null,
     worldsByCode: {},
-    casesByFam: {},
-    worldCache: new Map(),
-    disc: "all",
+    scenesByTid: {},
+    flagshipByWorld: {},
+    sceneCache: new Map(),
+    worldFilter: "NET",
+    diffFilter: "all",
     search: "",
     mode: "matrix",
-    world: "NET",
+    tid: "vr_net_113",
     model: "gpt-6.3-astra",
     tab: "overview",
     actionFilter: "all",
     dockKey: "final",
-    worldDetail: null,
+    sceneDetail: null,
     loadSeq: 0,
   };
 
@@ -507,7 +509,7 @@ pre.raw {
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
 
   async function fetchGzJson(url) {
-    if (S.worldCache.has(url)) return S.worldCache.get(url);
+    if (S.sceneCache.has(url)) return S.sceneCache.get(url);
     const r = await fetch(url);
     if (!r.ok) throw new Error("HTTP " + r.status);
     const buf = await r.arrayBuffer();
@@ -520,60 +522,68 @@ pre.raw {
     } else {
       data = JSON.parse(new TextDecoder().decode(bytes));
     }
-    S.worldCache.set(url, data);
+    S.sceneCache.set(url, data);
     return data;
   }
 
-  function scoreClass(sc) {
-    if (!sc) return "err";
-    if (sc.s4) return "pass";
-    if (sc.cd) return "cd";
-    if (sc.err) return "err";
-    return "fail";
-  }
-  function scoreLabel(sc) {
-    if (!sc) return "—";
-    if (sc.s4) return "PASS";
-    if (sc.cd) return "CD";
-    if (sc.err) return "ERR";
-    return "FAIL";
-  }
+  function codeClass(c) { return c === 1 ? "pass" : c === 2 ? "cd" : c === -1 ? "err" : "fail"; }
+  function codeLabel(c) { return c === 1 ? "PASS" : c === 2 ? "CD" : c === -1 ? "ERR" : "FAIL"; }
 
-  function filteredWorlds() {
+  function filteredScenes() {
     const q = S.search.trim().toLowerCase();
-    return S.site.worlds.filter((w) => {
-      if (S.disc !== "all" && w.disc !== S.disc) return false;
-      const c = S.casesByFam[w.code] || {};
-      if (q && !`${w.code} ${w.title} ${w.disc_short} ${c.task_id || ""} ${w.desc}`.toLowerCase().includes(q)) return false;
+    return S.matrix.scenes.filter((sc) => {
+      if (S.worldFilter !== "ALL" && sc.family !== S.worldFilter) return false;
+      if (S.diffFilter === "flagship" && !sc.flagship) return false;
+      if (["moderate", "hard", "extreme"].includes(S.diffFilter) && sc.difficulty !== S.diffFilter) return false;
+      if (q) {
+        const w = S.worldsByCode[sc.family] || {};
+        if (!`${sc.tid} ${sc.task_id} ${sc.family} ${sc.difficulty} ${w.title || ""} ${w.disc_short || ""}`.toLowerCase().includes(q)) return false;
+      }
       return true;
     });
   }
 
   function syncUrl() {
     const u = new URL(window.location.href);
-    if (S.mode === "inspector") {
-      u.searchParams.set("world", S.world);
+    u.searchParams.set("world", S.worldFilter);
+    if (S.mode === "inspector" && S.tid) {
+      u.searchParams.set("scene", S.tid);
       u.searchParams.set("model", S.model);
       u.searchParams.set("tab", S.tab);
     } else {
-      u.searchParams.delete("world");
+      u.searchParams.delete("scene");
       u.searchParams.delete("model");
       u.searchParams.delete("tab");
     }
     history.replaceState(null, "", u.toString());
   }
 
-  function renderDiscBar() {
-    const el = document.getElementById("disc-bar");
-    el.innerHTML = DISCS.map(([k, lbl, cnt]) =>
-      `<button class="t-tab ${S.disc === k ? "active" : ""}" data-d="${k}">${lbl} <small>${cnt}</small></button>`
-    ).join("");
+  function renderWorldBar() {
+    const el = document.getElementById("world-bar");
+    const tabs = [
+      `<button class="t-tab ${S.worldFilter === "ALL" ? "active" : ""}" data-w="ALL">All 450 <small>25w</small></button>`,
+      ...S.site.worlds.map((w) =>
+        `<button class="t-tab ${S.worldFilter === w.code ? "active" : ""}" data-w="${w.code}" title="${esc(w.title)} (${w.disc_short})">${w.code} <small>18</small></button>`
+      ),
+    ];
+    el.innerHTML = tabs.join("");
     el.querySelectorAll(".t-tab").forEach((b) => {
       b.onclick = () => {
-        S.disc = b.dataset.d;
-        renderDiscBar();
-        if (S.mode === "matrix") renderMatrix();
-        else renderSidebar();
+        S.worldFilter = b.dataset.w;
+        renderWorldBar();
+        if (S.mode === "matrix") {
+          renderMatrix();
+          syncUrl();
+        } else {
+          const list = filteredScenes();
+          if (list.length && !list.some((x) => x.tid === S.tid)) {
+            const pick = (S.worldFilter !== "ALL" && S.flagshipByWorld[S.worldFilter]) || list[0].tid;
+            openInspector(pick, S.model, S.tab, true);
+          } else {
+            renderSidebar();
+            syncUrl();
+          }
+        }
       };
     });
   }
@@ -584,65 +594,78 @@ pre.raw {
     document.getElementById("view-matrix").style.display = mode === "matrix" ? "" : "none";
     document.getElementById("view-inspector").style.display = mode === "inspector" ? "" : "none";
     if (mode === "matrix") renderMatrix();
-    else openInspector(S.world, S.model, S.tab, false);
+    else openInspector(S.tid, S.model, S.tab, false);
     if (doSync) syncUrl();
   }
 
   function renderMatrix() {
-    const list = filteredWorlds();
+    const list = filteredScenes();
+    const wInfo = S.worldFilter === "ALL" ? null : S.worldsByCode[S.worldFilter];
+    document.getElementById("mat-title").textContent = wInfo
+      ? `${wInfo.code} · ${wInfo.title} (${list.length} scenes × 10 models)`
+      : `All Worlds (${list.length} / 450 scenes × 10 models)`;
+    document.getElementById("mat-sub").textContent = wInfo
+      ? `${wInfo.disc_short} · ${wInfo.cohort} · ${wInfo.controls} · Pooled CD ${wInfo.pooled_d}/${wInfo.pooled_t}`
+      : "100-Turn / 30-Min Protocol · K = 3 Score-Free Visual Previews";
+
     const head = document.getElementById("mat-head");
     const body = document.getElementById("mat-body");
     head.innerHTML = `<tr>
-      <th class="sticky-col">World &middot; Scene</th>
+      <th class="sticky-col">Scene &middot; World</th>
       ${MODELS.map(([mid, mlbl]) => `<th><span class="m-col-head"><img src="${ICONS[mid]}" alt="">${esc(mlbl)}</span></th>`).join("")}
     </tr>`;
-    body.innerHTML = list.map((w) => {
-      const c = S.casesByFam[w.code];
-      const byM = Object.fromEntries((c.all_scores || []).map((x) => [x.id, x]));
+    body.innerHTML = list.map((sc) => {
+      const w = S.worldsByCode[sc.family] || {};
       const cells = MODELS.map(([mid]) => {
-        const sc = byM[mid];
-        const cls = scoreClass(sc);
-        const lbl = scoreLabel(sc);
-        const t = sc ? sc.turns || 0 : 0;
-        return `<td><button class="c-btn c-${cls}" data-w="${w.code}" data-m="${mid}" title="${w.code} · ${mid}: ${lbl} (${t} turns)">
+        const arr = sc.scores[mid] || [-1, 0, 0, 0];
+        const cls = codeClass(arr[0]);
+        const lbl = codeLabel(arr[0]);
+        const t = arr[1] || 0;
+        return `<td><button class="c-btn c-${cls}" data-tid="${sc.tid}" data-m="${mid}" title="${sc.task_id} · ${mid}: ${lbl} (${t} turns, ${arr[2]} prev, ${arr[3]}s)">
           <span>${lbl}</span><small>${t}t${t > 0 ? "⚡" : ""}</small>
         </button></td>`;
       }).join("");
+      const star = sc.flagship ? ` <span class="star" title="Flagship showcase with rendered P1–P3/Final diagrams">&#9733;</span>` : "";
       return `<tr>
         <td class="sticky-col">
-          <div style="font-weight:700;color:var(--ink);font-size:0.8rem;">${w.code} &middot; ${esc(w.title)}</div>
-          <div style="font-size:0.69rem;color:var(--muted);">${c.task_id} (${c.difficulty}) &middot; ${w.disc_short} &middot; CD ${w.pooled_d}/${w.pooled_t}</div>
+          <div style="font-weight:700;color:var(--ink);font-size:0.79rem;">${sc.task_id}${star} <span style="font-weight:500;color:var(--muted);">(${sc.difficulty})</span></div>
+          <div style="font-size:0.68rem;color:var(--muted);">${sc.family} &middot; ${esc(w.title || "")} &middot; ${w.disc_short || ""}</div>
         </td>
         ${cells}
       </tr>`;
     }).join("");
     body.querySelectorAll(".c-btn").forEach((b) => {
-      b.onclick = () => openInspector(b.dataset.w, b.dataset.m, S.tab, true);
+      b.onclick = () => openInspector(b.dataset.tid, b.dataset.m, S.tab, true);
     });
   }
 
   function renderSidebar() {
-    const list = filteredWorlds();
+    const list = filteredScenes();
     const wrap = document.getElementById("tgt-list");
-    wrap.innerHTML = list.map((w) => {
-      const c = S.casesByFam[w.code];
-      const nPass = (c.all_scores || []).filter((x) => x.s4).length;
-      return `<div class="tgt-row ${w.code === S.world ? "active" : ""}" data-w="${w.code}">
+    wrap.innerHTML = list.map((sc) => {
+      const nPass = MODELS.filter(([mid]) => (sc.scores[mid] || [0])[0] === 1).length;
+      const star = sc.flagship ? ` <span class="star">&#9733;</span>` : "";
+      return `<div class="tgt-row ${sc.tid === S.tid ? "active" : ""}" data-tid="${sc.tid}">
         <div>
-          <span class="tgt-id">${w.code} &middot; ${c.task_id}</span>
-          <span class="tgt-sub">${esc(w.title)} &middot; ${w.disc_short}</span>
+          <span class="tgt-id">${sc.task_id}${star}</span>
+          <span class="tgt-sub">${sc.family} &middot; ${sc.difficulty}</span>
         </div>
         <span class="tgt-cnt ${nPass >= 3 ? "good" : ""}">${nPass}/10</span>
       </div>`;
     }).join("");
     wrap.querySelectorAll(".tgt-row").forEach((row) => {
-      row.onclick = () => openInspector(row.dataset.w, S.model, S.tab, true);
+      row.onclick = () => openInspector(row.dataset.tid, S.model, S.tab, true);
     });
   }
 
-  async function openInspector(worldCode, modelId, tabName, doSync = true) {
+  async function openInspector(tid, modelId, tabName, doSync = true) {
     S.mode = "inspector";
-    S.world = S.worldsByCode[worldCode] ? worldCode : "NET";
+    S.tid = S.scenesByTid[tid] ? tid : "vr_net_113";
+    const scRow = S.scenesByTid[S.tid];
+    if (S.worldFilter !== "ALL" && S.worldFilter !== scRow.family) {
+      S.worldFilter = scRow.family;
+      renderWorldBar();
+    }
     S.model = MODELS.some(([m]) => m === modelId) ? modelId : "gpt-6.3-astra";
     S.tab = ["prompt", "overview", "trajectory", "raw"].includes(tabName) ? tabName : "overview";
     S.actionFilter = "all";
@@ -653,43 +676,40 @@ pre.raw {
     renderSidebar();
     if (doSync) syncUrl();
 
-    const w = S.worldsByCode[S.world];
-    const c = S.casesByFam[S.world];
-    document.getElementById("insp-tgt-title").textContent = `${w.code} · ${w.title} (${c.task_id} · ${c.difficulty})`;
-    document.getElementById("insp-tgt-meta").textContent = `${w.disc_short} · ${w.cohort} · ${w.controls} · Pooled CD ${w.pooled_d}/${w.pooled_t} · ${w.desc}`;
+    const w = S.worldsByCode[scRow.family];
+    document.getElementById("insp-tgt-title").innerHTML = `${w.code} &middot; ${esc(w.title)} (${scRow.task_id} &middot; ${scRow.difficulty})${scRow.flagship ? ' <span class="star" title="Flagship showcase">&#9733;</span>' : ''}`;
+    document.getElementById("insp-tgt-meta").textContent = `${w.disc_short} · ${w.cohort} · ${w.controls} · Pooled World CD ${w.pooled_d}/${w.pooled_t} · ${w.desc}`;
 
     renderModelStrip();
     const seq = ++S.loadSeq;
-    document.getElementById("tab-overview").innerHTML = `<div class="empty">Loading full prompt, metrics &amp; turn-by-turn trajectory for ${S.world}...</div>`;
+    document.getElementById("tab-overview").innerHTML = `<div class="empty">Loading full prompt, metrics &amp; turn-by-turn trajectories for ${scRow.task_id}...</div>`;
     document.getElementById("tab-trajectory").innerHTML = "";
     document.getElementById("tab-raw").innerHTML = "";
     document.getElementById("tab-prompt").innerHTML = "";
 
     try {
-      const detail = await fetchGzJson(`static/data/worlds/${S.world}.json.gz`);
+      const detail = await fetchGzJson(`static/data/scenes/${S.tid}.json.gz`);
       if (seq !== S.loadSeq) return;
-      S.worldDetail = detail;
+      S.sceneDetail = detail;
       renderQuickPrompt();
       renderRecord();
     } catch (err) {
       if (seq !== S.loadSeq) return;
-      document.getElementById("tab-overview").innerHTML = `<div class="empty" style="color:var(--copper);">Failed to load trajectory archive for ${S.world}: ${esc(err.message)}</div>`;
+      document.getElementById("tab-overview").innerHTML = `<div class="empty" style="color:var(--copper);">Failed to load trajectory archive for ${scRow.task_id}: ${esc(err.message)}</div>`;
     }
   }
 
   function renderModelStrip() {
-    const c = S.casesByFam[S.world];
-    const byM = Object.fromEntries((c.all_scores || []).map((x) => [x.id, x]));
+    const scRow = S.scenesByTid[S.tid];
     const strip = document.getElementById("model-strip");
     const pills = MODELS.map(([mid, mlbl]) => {
-      const sc = byM[mid];
-      const cls = scoreClass(sc);
-      const t = sc ? sc.turns || 0 : 0;
+      const arr = scRow.scores[mid] || [-1, 0, 0, 0];
+      const cls = codeClass(arr[0]);
       return `<button class="mpill ${S.model === mid ? "active" : ""}" data-m="${mid}">
         <span class="sdot ${cls}"></span>
         <img src="${ICONS[mid]}" alt="">
         <span>${esc(mlbl)}</span>
-        <span style="opacity:0.7;font-size:0.69rem;">${t}t</span>
+        <span style="opacity:0.7;font-size:0.69rem;">${arr[1]}t</span>
       </button>`;
     }).join("");
     strip.innerHTML = `<div class="mg-line"><div class="mg-lbl">10 Frontier<br>Models</div><div class="mg-list">${pills}</div></div>`;
@@ -705,7 +725,7 @@ pre.raw {
   }
 
   function renderQuickPrompt() {
-    const d = S.worldDetail;
+    const d = S.sceneDetail;
     const ptxt = d.full_prompt || "(Prompt unavailable)";
     document.getElementById("quick-q-meta").textContent = `${ptxt.length.toLocaleString()} chars`;
     document.getElementById("quick-q-body").innerHTML = `<div class="msg-box">${esc(ptxt)}</div>`;
@@ -721,11 +741,11 @@ pre.raw {
   }
 
   function renderRecord() {
-    const d = S.worldDetail;
+    const d = S.sceneDetail;
     if (!d) return;
     const rec = d.records[S.model];
-    const c = S.casesByFam[S.world];
-    const sc = (c.all_scores || []).find((x) => x.id === S.model) || {};
+    const scRow = S.scenesByTid[S.tid];
+    const arr = scRow.scores[S.model] || [-1, 0, 0, 0];
     const v = rec.verdict || {};
     const sum = rec.summary || {};
     const steps = rec.steps || [];
@@ -733,7 +753,6 @@ pre.raw {
     document.getElementById("rec-model-title").innerHTML = `<img src="${ICONS[S.model]}" alt=""> ${esc(rec.label)} &middot; ${d.task_id}`;
     document.getElementById("traj-cnt").textContent = String(steps.length);
 
-    // Copy buttons
     document.getElementById("copy-verdict-btn").onclick = (e) => copyText(JSON.stringify(v, null, 2), e.target);
     document.getElementById("copy-sub-btn").onclick = (e) => copyText(JSON.stringify(rec.submission ?? {}, null, 2), e.target);
 
@@ -751,33 +770,33 @@ pre.raw {
     document.getElementById("cp-prompt-btn").onclick = (e) => copyText(d.full_prompt || "", e.target);
 
     // 2. METRICS & VERDICT TAB
-    const cls = scoreClass(sc);
-    const verdictTxt = sc.s4 ? "STRICT PASS (Target T✓ & Preservation P✓)"
-      : sc.cd ? "COLLATERAL DAMAGE (Target T✓ but Preservation P✗)"
-      : sc.err ? `ERROR / NO VALID SUBMISSION (${sc.err})`
+    const cls = codeClass(arr[0]);
+    const verdictTxt = arr[0] === 1 ? "STRICT PASS (Target T✓ & Preservation P✓)"
+      : arr[0] === 2 ? "COLLATERAL DAMAGE (Target T✓ but Preservation P✗)"
+      : arr[0] === -1 ? `ERROR / NO VALID SUBMISSION (${rec.err || rec.exception || "timeout"})`
       : "FAIL (Target T✗)";
     const tf = v.trajectory_forensics || {};
     const coreMetrics = [
-      ["reward", v.reward ?? sc.reward, v.reward >= 1 ? "ok" : "bad"],
-      ["s4_pass (Strict Y)", v.s4_pass ?? sc.s4, (v.s4_pass ?? sc.s4) ? "ok" : "bad"],
-      ["s1_local_fix (T)", v.s1_local_fix ?? sc.s1, (v.s1_local_fix ?? sc.s1) ? "ok" : "bad"],
-      ["s2_preservation (P)", v.s2_preservation ?? sc.s2, (v.s2_preservation ?? sc.s2) ? "ok" : "bad"],
-      ["collateral_damage", v.collateral_damage ?? sc.cd, (v.collateral_damage ?? sc.cd) ? "warn" : ""],
-      ["s0_valid", v.s0_valid ?? sc.s0, (v.s0_valid ?? sc.s0) ? "ok" : "bad"],
+      ["reward", v.reward ?? (arr[0] === 1 ? 1.0 : 0.0), v.reward >= 1 ? "ok" : "bad"],
+      ["s4_pass (Strict Y)", v.s4_pass ?? (arr[0] === 1), v.s4_pass ? "ok" : "bad"],
+      ["s1_local_fix (T)", v.s1_local_fix, v.s1_local_fix ? "ok" : "bad"],
+      ["s2_preservation (P)", v.s2_preservation, v.s2_preservation ? "ok" : "bad"],
+      ["collateral_damage", v.collateral_damage, v.collateral_damage ? "warn" : ""],
+      ["s0_valid", v.s0_valid, v.s0_valid ? "ok" : "bad"],
       ["s3_visual_fidelity", v.s3_visual_fidelity, v.s3_visual_fidelity ? "ok" : ""],
       ["explicit_commit", v.explicit_commit, v.explicit_commit ? "ok" : "bad"],
       ["verifier_a / b agree", `${fmtVal(v.verifier_a_pass)} / ${fmtVal(v.verifier_b_pass)}`, v.verifier_agree ? "ok" : ""],
-      ["ever_cd (previews)", tf.ever_collateral_damage ?? sc.ever_cd, (tf.ever_collateral_damage ?? sc.ever_cd) ? "warn" : ""],
+      ["ever_cd (previews)", tf.ever_collateral_damage, tf.ever_collateral_damage ? "warn" : ""],
       ["recovered_from_cd", tf.recovered_from_cd, tf.recovered_from_cd ? "ok" : ""],
       ["commit_source", v.commit_source || sum.status || "—", ""],
     ];
     const execMetrics = [
-      ["turns_used", sum.turns_used ?? sc.turns, ""],
+      ["turns_used", sum.turns_used ?? arr[1], ""],
       ["n_bash", sum.n_bash ?? "—", ""],
-      ["n_previews", `${sum.n_previews ?? sc.previews_used ?? 0} / ${sum.max_previews ?? 3}`, ""],
+      ["n_previews", `${sum.n_previews ?? arr[2] ?? 0} / ${sum.max_previews ?? 3}`, ""],
       ["n_view", sum.n_view ?? "—", ""],
       ["n_invalid", sum.n_invalid ?? 0, (sum.n_invalid || 0) > 0 ? "warn" : ""],
-      ["wall_sec", sum.wall_sec != null ? `${Number(sum.wall_sec).toFixed(1)}s` : (sc.wall_sec ? `${sc.wall_sec}s` : "—"), ""],
+      ["wall_sec", sum.wall_sec != null ? `${Number(sum.wall_sec).toFixed(1)}s` : `${arr[3]}s`, ""],
       ["input_tokens", sum.input_tokens != null ? Number(sum.input_tokens).toLocaleString() : "—", ""],
       ["output_tokens", sum.output_tokens != null ? Number(sum.output_tokens).toLocaleString() : "—", ""],
     ];
@@ -791,7 +810,7 @@ pre.raw {
     document.getElementById("tab-overview").innerHTML = `
       <div class="verdict ${cls}">
         <span>${esc(verdictTxt)}</span>
-        <span style="font-family:var(--mono);font-size:0.76rem;font-weight:600;">${sum.turns_used ?? sc.turns ?? 0} turns &middot; ${sum.n_previews ?? sc.previews_used ?? 0} previews &middot; ${sum.wall_sec ? Number(sum.wall_sec).toFixed(1) + "s" : (sc.wall_sec ? sc.wall_sec + "s" : "—")}</span>
+        <span style="font-family:var(--mono);font-size:0.76rem;font-weight:600;">${sum.turns_used ?? arr[1]} turns &middot; ${sum.n_previews ?? arr[2]} previews &middot; ${sum.wall_sec != null ? Number(sum.wall_sec).toFixed(1) + "s" : arr[3] + "s"}</span>
       </div>
       <div class="panel">
         <div class="lbl"><span>Dual Verifier &amp; Protocol Metrics</span></div>
@@ -894,18 +913,10 @@ pre.raw {
       else if (st.s1 !== undefined) stepPill = `<span class="pill fail">T${st.s1 ? "✓" : "✗"} P${st.s2 ? "✓" : "✗"}</span>`;
 
       const bodyParts = [];
-      if (st.message) {
-        bodyParts.push(`<div><div class="lbl">Agent Reasoning / Message</div><div class="msg-box">${esc(st.message)}</div></div>`);
-      }
-      if (st.cmd != null) {
-        bodyParts.push(`<div><div class="lbl">Bash / Python Command</div><div class="cmd-box">${esc(st.cmd)}</div></div>`);
-      }
-      if (st.stdout) {
-        bodyParts.push(`<div><div class="lbl">Stdout Observation</div><div class="obs-box">${esc(st.stdout)}</div></div>`);
-      }
-      if (st.stderr) {
-        bodyParts.push(`<div><div class="lbl">Stderr</div><div class="err-box">${esc(st.stderr)}</div></div>`);
-      }
+      if (st.message) bodyParts.push(`<div><div class="lbl">Agent Reasoning / Message</div><div class="msg-box">${esc(st.message)}</div></div>`);
+      if (st.cmd != null) bodyParts.push(`<div><div class="lbl">Bash / Python Command</div><div class="cmd-box">${esc(st.cmd)}</div></div>`);
+      if (st.stdout) bodyParts.push(`<div><div class="lbl">Stdout Observation</div><div class="obs-box">${esc(st.stdout)}</div></div>`);
+      if (st.stderr) bodyParts.push(`<div><div class="lbl">Stderr</div><div class="err-box">${esc(st.stderr)}</div></div>`);
       if (st.viewed_path) {
         const cropStr = st.crop ? ` · crop=${JSON.stringify(st.crop)}` : " · full image";
         bodyParts.push(`<div class="msg-box" style="padding:6px 9px;font-family:var(--mono);font-size:0.75rem;">Inspected <b>${esc(st.viewed_path)}</b>${esc(cropStr)}</div>`);
@@ -944,7 +955,7 @@ pre.raw {
 
     wrap.innerHTML = `
       <div class="traj-bar">
-        <span><b>${steps.length}</b> turns &middot; <b>${sum.n_bash ?? actCounts.run_bash}</b> bash &middot; <b>${sum.n_previews ?? actCounts.render_preview}</b> previews &middot; <b>${sum.n_view ?? actCounts.view_image}</b> views &middot; <b>${sum.wall_sec ? Number(sum.wall_sec).toFixed(1) + "s" : "—"}</b></span>
+        <span><b>${steps.length}</b> turns &middot; <b>${sum.n_bash ?? actCounts.run_bash}</b> bash &middot; <b>${sum.n_previews ?? actCounts.render_preview}</b> previews &middot; <b>${sum.n_view ?? actCounts.view_image}</b> views &middot; <b>${sum.wall_sec != null ? Number(sum.wall_sec).toFixed(1) + "s" : "—"}</b></span>
         <span style="display:inline-flex;gap:6px;flex-wrap:wrap;align-items:center;">
           <div class="seg-group" id="act-filter-seg">${filterBtns}</div>
           <button class="h-btn" style="padding:3px 7px;font-size:0.71rem;" id="expand-all-btn">Expand All</button>
@@ -995,8 +1006,7 @@ pre.raw {
     });
 
     const cur = items[S.dockKey];
-    const imgEl = document.getElementById("dock-img");
-    imgEl.src = cur.img;
+    document.getElementById("dock-img").src = cur.img;
     document.getElementById("dock-img-box").onclick = () => openLB(cur.img, `${d.task_id} · ${rec.label} · ${cur.full}`);
     document.getElementById("dock-caption").textContent = `${d.task_id} · ${cur.full} — Click diagram to zoom`;
     document.getElementById("dock-ctrl-lbl").textContent = `${cur.full} Controls`;
@@ -1007,6 +1017,16 @@ pre.raw {
   // Event bindings
   document.querySelectorAll("#mode-seg .seg-btn").forEach((b) => {
     b.onclick = () => setMode(b.dataset.mode);
+  });
+  document.querySelectorAll("#diff-seg .seg-btn").forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll("#diff-seg .seg-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      S.diffFilter = b.dataset.diff;
+      if (S.diffFilter === "flagship") { S.worldFilter = "ALL"; renderWorldBar(); }
+      if (S.mode === "matrix") renderMatrix();
+      else renderSidebar();
+    };
   });
   document.querySelectorAll("#detail-tabs .st-btn").forEach((b) => {
     b.onclick = () => setTab(b.dataset.tab);
@@ -1020,30 +1040,48 @@ pre.raw {
   document.getElementById("jump-prompt-btn").onclick = () => setTab("prompt");
   document.getElementById("toggle-dock-btn").onclick = () => document.getElementById("insp-grid").classList.toggle("hide-dock");
   document.getElementById("prev-tgt").onclick = () => {
-    const list = filteredWorlds();
-    const idx = list.findIndex((w) => w.code === S.world);
-    if (idx > 0) openInspector(list[idx - 1].code, S.model, S.tab, true);
+    const list = filteredScenes();
+    const idx = list.findIndex((x) => x.tid === S.tid);
+    if (idx > 0) openInspector(list[idx - 1].tid, S.model, S.tab, true);
   };
   document.getElementById("next-tgt").onclick = () => {
-    const list = filteredWorlds();
-    const idx = list.findIndex((w) => w.code === S.world);
-    if (idx >= 0 && idx + 1 < list.length) openInspector(list[idx + 1].code, S.model, S.tab, true);
+    const list = filteredScenes();
+    const idx = list.findIndex((x) => x.tid === S.tid);
+    if (idx >= 0 && idx + 1 < list.length) openInspector(list[idx + 1].tid, S.model, S.tab, true);
   };
 
   // Init
-  S.site = await (await fetch("static/data/site_data.json")).json();
-  S.worldsByCode = Object.fromEntries(S.site.worlds.map((w) => [w.code, w]));
-  S.casesByFam = Object.fromEntries(S.site.cases.map((c) => [c.family, c]));
-  document.getElementById("global-stats").textContent = "25 worlds · 10 frontier models · 250 full multi-turn trajectories · 11,212 turns";
-  renderDiscBar();
+  const [site, matrix] = await Promise.all([
+    fetch("static/data/site_data.json").then((r) => r.json()),
+    fetchGzJson("static/data/matrix_450.json.gz"),
+  ]);
+  S.site = site;
+  S.matrix = matrix;
+  S.worldsByCode = Object.fromEntries(site.worlds.map((w) => [w.code, w]));
+  S.scenesByTid = Object.fromEntries(matrix.scenes.map((sc) => [sc.tid, sc]));
+  matrix.scenes.forEach((sc) => { if (sc.flagship) S.flagshipByWorld[sc.family] = sc.tid; });
+
+  document.getElementById("global-stats").textContent =
+    `${matrix.total_scenes} scenes · 10 frontier models · ${matrix.total_episodes.toLocaleString()} full multi-turn trajectories · ${matrix.total_turns.toLocaleString()} turns`;
 
   const qp = new URLSearchParams(window.location.search);
   const qWorld = (qp.get("world") || "").toUpperCase();
+  const qScene = (qp.get("scene") || "").toLowerCase();
   const qModel = qp.get("model") || "gpt-6.3-astra";
   const qTab = qp.get("tab") || "overview";
-  if (qWorld && S.worldsByCode[qWorld]) {
-    await openInspector(qWorld, qModel, qTab, false);
+
+  if (qScene && S.scenesByTid[qScene]) {
+    S.worldFilter = S.scenesByTid[qScene].family;
+    renderWorldBar();
+    await openInspector(qScene, qModel, qTab, false);
+  } else if (qWorld && S.worldsByCode[qWorld]) {
+    S.worldFilter = qWorld;
+    renderWorldBar();
+    const pick = S.flagshipByWorld[qWorld] || matrix.scenes.find((s) => s.family === qWorld).tid;
+    await openInspector(pick, qModel, qTab, false);
   } else {
+    S.worldFilter = "ALL";
+    renderWorldBar();
     setMode("matrix", false);
   }
 })();

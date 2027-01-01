@@ -79,38 +79,179 @@ Explore archived final states, multi-step visual preview trajectories (`Preview 
 
 ---
 
-## 🗺️ Benchmark Scope
+## 🧪 Task Setup & Illustrated 25-World Catalog
 
-TinyLab spans **25 procedural worlds across 6 disciplines** backed by **19 distinct native engines plus 1 shared six-world nonlinear plant**, organized into four transparent provenance cohorts (6 shared-plant, 6 pre-pilot native, 7 pilot-screened, and 6 pilot-free per-field selection-bias controls):
+Every TinyLab episode runs inside an **air-gapped Docker container** under one unified interactive loop:
 
-| Discipline | Code | World | Mechanism | Cohort (N) | Controls |
-|---|---|---|---|---|---|
-| A. Mathematics | `V3D` | 6-View Voxel CAD | Shared nonlinear plant | Shared (18+6) | 8c |
-| A. Mathematics | `FLD` | Dual-Die Origami | Shared nonlinear plant | Shared (18+6) | 8c |
-| A. Mathematics | `GEC` | Apollonius Linkage | Shared nonlinear plant | Shared (18+6) | 8c |
-| A. Mathematics | `LPX` | Active-Set Polytope | Half-plane clipping | Distinct (18) | 5c + 1d |
-| A. Mathematics | `NET` | Cuboid Geodesic Net | 3D unfold + pulley interlock | Screened (18) | 6c + 1d |
-| A. Mathematics | `CFX` | Confocal Conics | String payout interlock | Unscreened (18) | 6c + 2d |
-| B. Physics | `OPT` | 5-Beam Optics | Shared nonlinear plant | Shared (18+6) | 8c |
-| B. Physics | `CIR` | 6-Dial Bridge | Shared nonlinear plant | Shared (18+6) | 8c |
-| B. Physics | `MAG` | Lorentz Spectrometer | Circular Lorentz deflection | Distinct (18) | 5c + 1d |
-| B. Physics | `WAV` | Mechanical Wave PDE | 1D variable-density PDE | Distinct (18) | 8c |
-| B. Physics | `KIN` | Delayed Platoon | Piecewise kinematics | Screened (18) | 6c + 1d |
-| B. Physics | `IND` | Coupled EM Rails | Motional EMF | Unscreened (18) | 5c + 2d |
-| C. Chemistry | `TIT` | Acid-Base Manifold | Charge-balance bisection | Distinct (18) | 7c + 1d |
-| C. Chemistry | `SPN` | Spinel Crystal XRD | 64-swap + lattice relaxation | Screened (18) | 4c + 3d |
-| C. Chemistry | `BRG` | Redox Electron Bridge | 4-cell Nernst equilibrium | Screened (18) | 5c + 2d |
-| C. Chemistry | `GAS` | Suck-Back Scrubber | Kirchhoff + shutdown transient | Screened (18) | 5c + 3d |
-| C. Chemistry | `ION` | Electrodialysis Cell | Membrane routing | Unscreened (18) | 4c + 4d |
-| D. Biology | `ECO` | 6-Species Food Web | Holling-II RK4 ODE | Distinct (18) | 10c |
-| D. Biology | `MIC` | Inverted Microscope | 18-regime PSF optics | Screened (18) | 5c + 3d |
-| D. Biology | `ARC` | Neuro-Reflex Arc | Thermal reflex ODE | Unscreened (18) | 5c + 2d |
-| E. Earth & Astro. | `GEO` | RF Contour LOS | Shared nonlinear plant | Shared (18+6) | 8c |
-| E. Earth & Astro. | `ISO` | Synoptic Isobars | 2D geostrophic wind | Distinct (18) | 12c |
-| E. Earth & Astro. | `SOL` | Dual-Site Solar | Orbital ephemeris | Unscreened (18) | 7c + 1d |
-| F. Economics | `MKT` | 4-Staple Equilibrium | 18-regime log-price CES | Screened (18) | 5c + 3d |
-| F. Economics | `COB` | Agricultural Cobweb | Dynamic reserve cobweb | Unscreened (18) | 5c + 2d |
+| Stage | Agent Action | Environment Feedback | Constraint / Guardrail |
+|---|---|---|---|
+| **1. Observe** | Inspect initial diagram `I₀` (`/inputs/scene.png`) + `instruction.md` | Static scientific diagram with visible **green repair target (S1)** & **blue protected subsystem (S2)** | Zero simulator source code or hidden state `z` exposed |
+| **2. Analyze** | Run local Python (`numpy`, `scipy`, `PIL`) inside `/workspace` | Unlimited local computation & image cropping (`view_image`) | No network access; cannot query simulator directly |
+| **3. Probe (`K≤3`)** | Request `render_preview(u_t)` with candidate typed controls `u_t` | Host returns **score-free PNG** `I_t = R_w(z, u_t)` only | Hard budget `K = 3` previews; zero scalar score or gradient |
+| **4. Commit & Verify** | Explicitly call `submit(u_*)` within `100 turns / 1,800 s` | Dual deterministic verifiers score **Repair `T`** and **Preservation `P`** (`Y = T ∧ P`) | Missing explicit commit scores `0`; `T ∧ ¬P` = **Hidden Collateral Damage (CD)** |
 
+Below is the **complete illustrated catalog of all 25 pure synthetic worlds** across 6 scientific disciplines (19 distinct native engines + 1 shared nonlinear plant; 450 scored scenes + 36 confirmation scenes):
+
+### A. Mathematics (6 Worlds · 108 Scenes)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/V3D.png" alt="V3D - 6-View Voxel CAD" />
+      <p><b><code>V3D</code> · 6-View Voxel CAD</b> <sub>(Shared (18+6) · 8c)</sub><br><sub><b>Target (T):</b> Align assemblies A3 & A4 to exact integer voxel outlines across all 6 orthographic views.<br><b>Protected (P):</b> Keep intact assemblies A1 & A2 aligned without even a 1-voxel shift.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/FLD.png" alt="FLD - Dual-Die Origami" />
+      <p><b><code>FLD</code> · Dual-Die Origami</b> <sub>(Shared (18+6) · 8c)</sub><br><sub><b>Target (T):</b> Land all 4 unfolded Station B punches inside green target rings T1–T4.<br><b>Protected (P):</b> Keep Station A blue punches P1–P4 aligned and clear of all red NO zones.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/GEC.png" alt="GEC - Apollonius Linkage" />
+      <p><b><code>GEC</code> · Apollonius Linkage</b> <sub>(Shared (18+6) · 8c)</sub><br><sub><b>Target (T):</b> Satisfy Apollonius tangency on C3 and dock rigid plate P5 inside its dashed slot.<br><b>Protected (P):</b> Keep protected C2/P3 valid and prevent any circle or plate from occluding stars L1–L4.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/LPX.png" alt="LPX - Active-Set Polytope" />
+      <p><b><code>LPX</code> · Active-Set Polytope</b> <sub>(Distinct (18) · 5c + 1d)</sub><br><sub><b>Target (T):</b> Move the LP optimal vertex z* into the upper-right green target disk.<br><b>Protected (P):</b> Keep anchors P1 & P2 strictly inside the blue feasible polytope and forbidden F1 outside.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/NET.png" alt="NET - Cuboid Geodesic Net" />
+      <p><b><code>NET</code> · Cuboid Geodesic Net</b> <sub>(Screened (18) · 6c + 1d)</sub><br><sub><b>Target (T):</b> Switch to the globally shortest unfolding face and route cable length into the green geodesic band.<br><b>Protected (P):</b> Keep both blue counterweight markers (m1, m2) inside their registration windows.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/CFX.png" alt="CFX - Confocal Conics" />
+      <p><b><code>CFX</code> · Confocal Conics</b> <sub>(Unscreened (18) · 6c + 2d)</sub><br><sub><b>Target (T):</b> Place ellipse focal-chord endpoint A and tangent intersection T inside both green target disks.<br><b>Protected (P):</b> Keep the right hyperbola branch in its blue radial slot and upper asymptote in its angular slot.</sub></p>
+    </td>
+  </tr>
+</table>
+
+### B. Physics (6 Worlds · 108 Scenes)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/OPT.png" alt="OPT - 5-Beam Optics" />
+      <p><b><code>OPT</code> · 5-Beam Optics</b> <sub>(Shared (18+6) · 8c)</sub><br><sub><b>Target (T):</b> Steer repair beams S3–S5 onto target sensors T3–T5 within ±0.2°.<br><b>Protected (P):</b> Maintain alignment of protected beams S1–S2 while clearing all three black baffles.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/CIR.png" alt="CIR - 6-Dial Bridge" />
+      <p><b><code>CIR</code> · 6-Dial Bridge</b> <sub>(Shared (18+6) · 8c)</sub><br><sub><b>Target (T):</b> Bring repair needles M4–M6 into their ±2.3% green tolerance arcs.<br><b>Protected (P):</b> Keep protected bridge needles M1–M3 inside their safety bands.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/MAG.png" alt="MAG - Lorentz Spectrometer" />
+      <p><b><code>MAG</code> · Lorentz Spectrometer</b> <sub>(Distinct (18) · 5c + 1d)</sub><br><sub><b>Target (T):</b> Guide repair ion beams R1–R3 cleanly into green detectors with valid field polarity.<br><b>Protected (P):</b> Keep protected beams P1 & P2 centered on blue detectors without clipping baffles.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/WAV.png" alt="WAV - Mechanical Wave PDE" />
+      <p><b><code>WAV</code> · Mechanical Wave PDE</b> <sub>(Distinct (18) · 8c)</sub><br><sub><b>Target (T):</b> Steer the late-time t2 wave profile through all three green target windows T1–T3.<br><b>Protected (P):</b> Keep the earlier t1 snapshot inside blue windows P1–P2 below the red amplitude ceiling.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/KIN.png" alt="KIN - Delayed Platoon" />
+      <p><b><code>KIN</code> · Delayed Platoon</b> <sub>(Screened (18) · 6c + 1d)</sub><br><sub><b>Target (T):</b> Route the middle car through its green waypoint into final position and velocity windows.<br><b>Protected (P):</b> Maintain continuous headway Δx(t) ≥ d_min across extrema and keep rear car on schedule.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/IND.png" alt="IND - Coupled EM Rails" />
+      <p><b><code>IND</code> · Coupled EM Rails</b> <sub>(Unscreened (18) · 5c + 2d)</sub><br><sub><b>Target (T):</b> Drive branch-1 current I1(t) through both negative and positive green current gates.<br><b>Protected (P):</b> Keep the full Ampere force waveform F_Q(t) on shared bar Q inside the stepped blue corridor.</sub></p>
+    </td>
+  </tr>
+</table>
+
+### C. Chemistry (5 Worlds · 90 Scenes)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/TIT.png" alt="TIT - Acid-Base Manifold" />
+      <p><b><code>TIT</code> · Acid-Base Manifold</b> <sub>(Distinct (18) · 7c + 1d)</sub><br><sub><b>Target (T):</b> Calibrate titration curves in vessels B & C into green equivalence and buffer windows.<br><b>Protected (P):</b> Preserve vessel A equivalence point and buffer plateau inside the blue acceptance band.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/SPN.png" alt="SPN - Spinel Crystal XRD" />
+      <p><b><code>SPN</code> · Spinel Crystal XRD</b> <sub>(Screened (18) · 4c + 3d)</sub><br><sub><b>Target (T):</b> Restore T111 antisite occupancy and align three superlattice XRD peaks into green bands.<br><b>Protected (P):</b> Hold all six protected D400 octahedral bond lengths within ±0.8% and conserve cell density.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/BRG.png" alt="BRG - Redox Electron Bridge" />
+      <p><b><code>BRG</code> · Redox Electron Bridge</b> <sub>(Screened (18) · 5c + 2d)</sub><br><sub><b>Target (T):</b> Bring Acceptors A & B into green reduced-fraction targets and reverse Acceptor B electron flow.<br><b>Protected (P):</b> Hold the protected Fe3+/Fe2+ pool inside its narrow blue band.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/GAS.png" alt="GAS - Suck-Back Scrubber" />
+      <p><b><code>GAS</code> · Suck-Back Scrubber</b> <sub>(Screened (18) · 5c + 3d)</sub><br><sub><b>Target (T):</b> Meet green collection flow targets while passing both acid and moisture purity indicators.<br><b>Protected (P):</b> Keep pressure/exhaust safe and hold shutdown suck-back columns below the blue siphon crest.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/ION.png" alt="ION - Electrodialysis Cell" />
+      <p><b><code>ION</code> · Electrodialysis Cell</b> <sub>(Unscreened (18) · 4c + 4d)</sub><br><sub><b>Target (T):</b> Match green copper plating mass gain, right-hood H2 yield, and ion migration direction.<br><b>Protected (P):</b> Keep rinse pH inside the blue neutral band and limit iron cathodic mass loss.</sub></p>
+    </td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+### D. Biology (3 Worlds · 54 Scenes)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/ECO.png" alt="ECO - 6-Species Food Web" />
+      <p><b><code>ECO</code> · 6-Species Food Web</b> <sub>(Distinct (18) · 10c)</sub><br><sub><b>Target (T):</b> Restore repair species R1 & R2 endpoint biomasses into their green target bands.<br><b>Protected (P):</b> Keep protected species P1 & P2 in blue bands and all 6 species above the red extinction floor.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/MIC.png" alt="MIC - Inverted Microscope" />
+      <p><b><code>MIC</code> · Inverted Microscope</b> <sub>(Screened (18) · 5c + 3d)</sub><br><sub><b>Target (T):</b> Center target chromatid pair inside the green reticle and meet Rayleigh contrast & PSF blur caps.<br><b>Protected (P):</b> Keep the off-center reference cell inside the blue FOV with sharp blur σ and valid exposure.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/ARC.png" alt="ARC - Neuro-Reflex Arc" />
+      <p><b><code>ARC</code> · Neuro-Reflex Arc</b> <sub>(Unscreened (18) · 5c + 2d)</sub><br><sub><b>Target (T):</b> Align full TRH and thyroid hormone trajectories to green target bands across both cold shocks.<br><b>Protected (P):</b> Hold continuous blood glucose G(t) inside the blue homeostasis corridor through recovery.</sub></p>
+    </td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+### E. Earth & Astronomy (3 Worlds · 54 Scenes)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/GEO.png" alt="GEO - RF Contour LOS" />
+      <p><b><code>GEO</code> · RF Contour LOS</b> <sub>(Shared (18+6) · 8c)</sub><br><sub><b>Target (T):</b> Move relay towers R3 & R4 into green pads and restore >0.5 3D ridge line-of-sight clearance.<br><b>Protected (P):</b> Keep protected towers R1 & R2 on blue pads while preserving ridge clearance & avoiding hazards.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/ISO.png" alt="ISO - Synoptic Isobars" />
+      <p><b><code>ISO</code> · Synoptic Isobars</b> <sub>(Distinct (18) · 12c)</sub><br><sub><b>Target (T):</b> Calibrate wind speed and bearing vectors at repair stations T1–T4 into green target sectors.<br><b>Protected (P):</b> Hold wind vectors at protected stations P1 & P2 inside blue reference sectors.</sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/SOL.png" alt="SOL - Dual-Site Solar" />
+      <p><b><code>SOL</code> · Dual-Site Solar</b> <sub>(Unscreened (18) · 7c + 1d)</sub><br><sub><b>Target (T):</b> Expose all 6 green west-site sensors across winter solstice, equinox, and summer solstice windows.<br><b>Protected (P):</b> Keep the east site sunlit simultaneously with all 6 blue sensors unoccluded.</sub></p>
+    </td>
+    <td width="50%"></td>
+  </tr>
+</table>
+
+### F. Economics (2 Worlds · 36 Scenes)
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/MKT.png" alt="MKT - 4-Staple Equilibrium" />
+      <p><b><code>MKT</code> · 4-Staple Equilibrium</b> <sub>(Screened (18) · 5c + 3d)</sub><br><sub><b>Target (T):</b> Steer maize equilibrium quantity and price (Q, P) into the green target box.<br><b>Protected (P):</b> Keep rice, oil, and wheat prices inside blue welfare corridors without excess shortage wedges.</sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <img src="assets/worlds/COB.png" alt="COB - Agricultural Cobweb" />
+      <p><b><code>COB</code> · Agricultural Cobweb</b> <sub>(Unscreened (18) · 5c + 2d)</sub><br><sub><b>Target (T):</b> Dampen feed-grain prices in seasons 4–6 into the green target band.<br><b>Protected (P):</b> Preserve staple consumer-surplus triangles every season and keep season-6 reserves above floor.</sub></p>
+    </td>
+  </tr>
+</table>
 ---
 
 ## ⚡ Quickstart (Zero API Keys Required)
