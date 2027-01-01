@@ -1,0 +1,10 @@
+# Offline clean base image derived from cached scientific Python 3.12 stack, stripped of any external artifacts.
+FROM bdfe_v2_m8c_001__fmx7xfm__env-main:latest
+
+RUN rm -rf /opt/bdfe /usr/local/bin/bdfe-tools /workspace/* /inputs /tests && \
+    mkdir -p /workspace /inputs
+
+COPY preview_cli.py /usr/local/bin/tinylab-preview
+RUN chmod +x /usr/local/bin/tinylab-preview
+
+WORKDIR /workspace

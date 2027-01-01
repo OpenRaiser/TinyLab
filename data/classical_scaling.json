@@ -1,0 +1,435 @@
+{
+  "protocol": "zero-oracle observable-residual single-commit classical scaling (idx=101..118)",
+  "runner": "visrepair/baselines/v5_observable_classical.py",
+  "elapsed_s": 82.8,
+  "aggregates": {
+    "all_13_new_234": {
+      "n": 234,
+      "counts": {
+        "rand3": 2,
+        "broy3": 0,
+        "broy6": 1,
+        "broy12": 25,
+        "broy24": 35,
+        "grey3": 0,
+        "grey6": 3,
+        "grey12": 29,
+        "grey24": 38
+      },
+      "rates_pct": {
+        "rand3": 0.9,
+        "broy3": 0.0,
+        "broy6": 0.4,
+        "broy12": 10.7,
+        "broy24": 15.0,
+        "grey3": 0.0,
+        "grey6": 1.3,
+        "grey12": 12.4,
+        "grey24": 16.2
+      }
+    },
+    "hard_7_126": {
+      "n": 126,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 1,
+        "broy12": 13,
+        "broy24": 21,
+        "grey3": 0,
+        "grey6": 2,
+        "grey12": 16,
+        "grey24": 22
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 0.8,
+        "broy12": 10.3,
+        "broy24": 16.7,
+        "grey3": 0.0,
+        "grey6": 1.6,
+        "grey12": 12.7,
+        "grey24": 17.5
+      }
+    },
+    "held_6_108": {
+      "n": 108,
+      "counts": {
+        "rand3": 2,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 12,
+        "broy24": 14,
+        "grey3": 0,
+        "grey6": 1,
+        "grey12": 13,
+        "grey24": 16
+      },
+      "rates_pct": {
+        "rand3": 1.9,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 11.1,
+        "broy24": 13.0,
+        "grey3": 0.0,
+        "grey6": 0.9,
+        "grey12": 12.0,
+        "grey24": 14.8
+      }
+    }
+  },
+  "families": [
+    {
+      "family": "NET",
+      "split": "Hard_7",
+      "n": 18,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 0,
+        "broy24": 0,
+        "grey3": 0,
+        "grey6": 0,
+        "grey12": 0,
+        "grey24": 0
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 0.0,
+        "broy24": 0.0,
+        "grey3": 0.0,
+        "grey6": 0.0,
+        "grey12": 0.0,
+        "grey24": 0.0
+      }
+    },
+    {
+      "family": "KIN",
+      "split": "Hard_7",
+      "n": 18,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 1,
+        "broy12": 3,
+        "broy24": 4,
+        "grey3": 0,
+        "grey6": 0,
+        "grey12": 5,
+        "grey24": 6
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 5.6,
+        "broy12": 16.7,
+        "broy24": 22.2,
+        "grey3": 0.0,
+        "grey6": 0.0,
+        "grey12": 27.8,
+        "grey24": 33.3
+      }
+    },
+    {
+      "family": "SPN",
+      "split": "Hard_7",
+      "n": 18,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 0,
+        "broy24": 0,
+        "grey3": 0,
+        "grey6": 0,
+        "grey12": 0,
+        "grey24": 1
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 0.0,
+        "broy24": 0.0,
+        "grey3": 0.0,
+        "grey6": 0.0,
+        "grey12": 0.0,
+        "grey24": 5.6
+      }
+    },
+    {
+      "family": "BRG",
+      "split": "Hard_7",
+      "n": 18,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 4,
+        "broy24": 10,
+        "grey3": 0,
+        "grey6": 2,
+        "grey12": 6,
+        "grey24": 8
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 22.2,
+        "broy24": 55.6,
+        "grey3": 0.0,
+        "grey6": 11.1,
+        "grey12": 33.3,
+        "grey24": 44.4
+      }
+    },
+    {
+      "family": "GAS",
+      "split": "Hard_7",
+      "n": 18,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 0,
+        "broy24": 0,
+        "grey3": 0,
+        "grey6": 0,
+        "grey12": 0,
+        "grey24": 0
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 0.0,
+        "broy24": 0.0,
+        "grey3": 0.0,
+        "grey6": 0.0,
+        "grey12": 0.0,
+        "grey24": 0.0
+      }
+    },
+    {
+      "family": "MIC",
+      "split": "Hard_7",
+      "n": 18,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 0,
+        "broy24": 0,
+        "grey3": 0,
+        "grey6": 0,
+        "grey12": 0,
+        "grey24": 0
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 0.0,
+        "broy24": 0.0,
+        "grey3": 0.0,
+        "grey6": 0.0,
+        "grey12": 0.0,
+        "grey24": 0.0
+      }
+    },
+    {
+      "family": "MKT",
+      "split": "Hard_7",
+      "n": 18,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 6,
+        "broy24": 7,
+        "grey3": 0,
+        "grey6": 0,
+        "grey12": 5,
+        "grey24": 7
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 33.3,
+        "broy24": 38.9,
+        "grey3": 0.0,
+        "grey6": 0.0,
+        "grey12": 27.8,
+        "grey24": 38.9
+      }
+    },
+    {
+      "family": "CFX",
+      "split": "Held_6",
+      "n": 18,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 0,
+        "broy24": 0,
+        "grey3": 0,
+        "grey6": 0,
+        "grey12": 0,
+        "grey24": 0
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 0.0,
+        "broy24": 0.0,
+        "grey3": 0.0,
+        "grey6": 0.0,
+        "grey12": 0.0,
+        "grey24": 0.0
+      }
+    },
+    {
+      "family": "IND",
+      "split": "Held_6",
+      "n": 18,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 0,
+        "broy24": 0,
+        "grey3": 0,
+        "grey6": 0,
+        "grey12": 0,
+        "grey24": 0
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 0.0,
+        "broy24": 0.0,
+        "grey3": 0.0,
+        "grey6": 0.0,
+        "grey12": 0.0,
+        "grey24": 0.0
+      }
+    },
+    {
+      "family": "ION",
+      "split": "Held_6",
+      "n": 18,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 0,
+        "broy24": 0,
+        "grey3": 0,
+        "grey6": 0,
+        "grey12": 0,
+        "grey24": 0
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 0.0,
+        "broy24": 0.0,
+        "grey3": 0.0,
+        "grey6": 0.0,
+        "grey12": 0.0,
+        "grey24": 0.0
+      }
+    },
+    {
+      "family": "ARC",
+      "split": "Held_6",
+      "n": 18,
+      "counts": {
+        "rand3": 1,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 11,
+        "broy24": 13,
+        "grey3": 0,
+        "grey6": 0,
+        "grey12": 9,
+        "grey24": 14
+      },
+      "rates_pct": {
+        "rand3": 5.6,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 61.1,
+        "broy24": 72.2,
+        "grey3": 0.0,
+        "grey6": 0.0,
+        "grey12": 50.0,
+        "grey24": 77.8
+      }
+    },
+    {
+      "family": "SOL",
+      "split": "Held_6",
+      "n": 18,
+      "counts": {
+        "rand3": 0,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 0,
+        "broy24": 0,
+        "grey3": 0,
+        "grey6": 0,
+        "grey12": 0,
+        "grey24": 0
+      },
+      "rates_pct": {
+        "rand3": 0.0,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 0.0,
+        "broy24": 0.0,
+        "grey3": 0.0,
+        "grey6": 0.0,
+        "grey12": 0.0,
+        "grey24": 0.0
+      }
+    },
+    {
+      "family": "COB",
+      "split": "Held_6",
+      "n": 18,
+      "counts": {
+        "rand3": 1,
+        "broy3": 0,
+        "broy6": 0,
+        "broy12": 1,
+        "broy24": 1,
+        "grey3": 0,
+        "grey6": 1,
+        "grey12": 4,
+        "grey24": 2
+      },
+      "rates_pct": {
+        "rand3": 5.6,
+        "broy3": 0.0,
+        "broy6": 0.0,
+        "broy12": 5.6,
+        "broy24": 5.6,
+        "grey3": 0.0,
+        "grey6": 5.6,
+        "grey12": 22.2,
+        "grey24": 11.1
+      }
+    }
+  ]
+}

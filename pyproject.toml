@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tinylab"
+version = "1.0.0"
+description = "TinyLab: 25 Pure Synthetic Scientific Worlds for Measuring Agentic Vision"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "matplotlib>=3.8",
+    "Pillow>=10.0",
+    "scipy>=1.11",
+]
+
+[project.scripts]
+tinylab = "tinylab.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["tinylab*"]

@@ -1,0 +1,1 @@
+"""TinyLab economics synthetic worlds."""

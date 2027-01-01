@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TinyLab: Can Simple Synthetic Worlds Measure Agentic Vision?</title>
+<meta name="description" content="TinyLab: 25 pure synthetic scientific worlds across 6 disciplines, 9,000 paired episodes, and 216 counterfactual probe replays exposing hidden collateral damage and a 63-fold frontier cliff in agentic vision.">
+<link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="site-nav-inner">
+    <a class="nav-brand" href="index.html">TinyLab <span>Agentic Vision Benchmark</span></a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Overview</a>
+      <a href="#explorer">25-World Explorer</a>
+      <a href="#leaderboard">Leaderboard</a>
+      <a href="#worlds">25 Worlds</a>
+      <a href="explorer.html" class="nav-cta">Trajectories</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container">
+      <h1 class="title pub-title">TinyLab: Can Simple Synthetic Worlds<br>Measure Agentic Vision?</h1>
+      <div class="authors">Anonymous Authors</div>
+      <div class="affils">
+        <span>25 Pure Synthetic Worlds</span>
+        <span>6 Scientific Disciplines</span>
+        <span>450 Scored + 36 Confirm Scenes</span>
+        <span>9,000 Paired Episodes</span>
+      </div>
+      <div class="marks">Air-Gapped Python + Visual Previews (K = 3) &middot; Dual Repair &amp; Preservation Verifiers &middot; 216 Counterfactual Replays</div>
+
+      <div class="buttons-row">
+        <a class="pub-button" href="#explorer">
+          <svg class="ico" viewBox="0 0 16 16"><path fill="currentColor" d="M8 1.3 2 4.7v6.6l6 3.4 6-3.4V4.7L8 1.3Zm0 1.4 4.5 2.5L8 7.8 3.5 5.2 8 2.7ZM3.2 6.4 7.4 8.8v4.5L3.2 10.9V6.4Zm5.4 6.9V8.8l4.2-2.4v4.5l-4.2 2.4Z"/></svg>
+          25-World Explorer
+        </a>
+        <a class="pub-button" href="explorer.html">
+          <svg class="ico" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2.5h12v11H2v-11Zm1.2 1.2v8.6h9.6V3.7H3.2Zm1.5 1.8h6.6v1.1H4.7V5.5Zm0 2.3h4.5v1.1H4.7V7.8Zm0 2.3h5.6v1.1H4.7v-1.1Z"/></svg>
+          Trajectories
+        </a>
+        <a class="pub-button" href="#leaderboard">
+          <svg class="ico" viewBox="0 0 16 16"><path fill="currentColor" d="M2 13.5h12v1.2H2v-1.2Zm1-5.2h2.4v4.2H3V8.3Zm3.8-4.8h2.4v9H6.8v-9Zm3.8 2.8H13v6.2h-2.4V6.3Z"/></svg>
+          Leaderboard
+        </a>
+        <a class="pub-button" href="#worlds">
+          <svg class="ico" viewBox="0 0 16 16"><path fill="currentColor" d="M2 2.5h5.2v5.2H2V2.5Zm6.8 0H14v5.2H8.8V2.5ZM2 9.3h5.2v5.2H2V9.3Zm6.8 0H14v5.2H8.8V9.3Z"/></svg>
+          25 Worlds
+        </a>
+        <a class="pub-button" href="#get-started">
+          <svg class="ico" viewBox="0 0 16 16"><path fill="currentColor" d="M5.4 4.2 1.8 8l3.6 3.8.9-.8L3.5 8l2.8-3-.9-.8Zm5.2 0-.9.8 2.8 3-2.8 3 .9.8L14.2 8l-3.6-3.8Z"/></svg>
+          Get Started
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <div class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="kpi-num">25 Worlds &middot; 6 Fields</div>
+        <div class="kpi-lbl">19 native + 1 shared engine<br><b>450 scored + 36 confirm</b> scenes</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num accent">108/108 &rarr; 3/108</div>
+        <div class="kpi-lbl">Fixed-solver twin replay collapse<br>(<b>&Delta; = +97.2 pp</b>, 27 pairs)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num jade">69.3% &rarr; 1.1%</div>
+        <div class="kpi-lbl">63&times; end-to-end Pass@1 cliff<br>(34&times; conditional on commit)</div>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-num copper">17.3% Hidden CD</div>
+        <div class="kpi-lbl">262/1,518 local fixes break physics<br>across <b>24 of 25 worlds</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" id="explorer">
+  <div class="container">
+    <h2 class="sec-title">Interactive 25-World Case Explorer</h2>
+    <p class="lead">Select any of the 25 pure synthetic worlds below to compare real archived final states side-by-side on the <b>same scored scene</b> across <b>Initial Fault</b>, <b>Verified Oracle</b>, and <b>all 10 frontier models</b> (open the full <a href="explorer.html">Data &amp; Trajectories Explorer</a> to inspect every Preview&nbsp;1&ndash;3 step for all 10 models).</p>
+
+    <div class="explorer">
+      <div class="disc-bar">
+        <div class="seg-group" id="disc-filter">
+          <button class="seg-btn active" data-disc="all">All 25</button>
+          <button class="seg-btn" data-disc="A_Math">Math (6)</button>
+          <button class="seg-btn" data-disc="B_Physics">Physics (6)</button>
+          <button class="seg-btn" data-disc="C_Chemistry">Chem. (5)</button>
+          <button class="seg-btn" data-disc="D_Biology">Bio. (3)</button>
+          <button class="seg-btn" data-disc="E_Earth">Earth (3)</button>
+          <button class="seg-btn" data-disc="F_Economics">Econ. (2)</button>
+        </div>
+        <button class="seg-btn" id="toggle-models-btn" type="button">View: All 10 Models (Switch to Top 4)</button>
+      </div>
+      <div class="task-tabs" id="task-tabs" role="tablist"></div>
+      <div class="exp-bar">
+        <span class="exp-title" id="exp-title"></span>
+        <span style="display:inline-flex;align-items:baseline;gap:1rem;flex-wrap:wrap;">
+          <span class="exp-meta" id="exp-meta"></span>
+          <a class="exp-action" id="exp-deep-link" href="explorer.html">Inspect all 10 models &amp; Preview 1&ndash;3 trajectories &rarr;</a>
+        </span>
+      </div>
+      <div class="exp-grid" id="exp-grid"></div>
+      <div class="exp-note" id="exp-note"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <figure class="fig">
+      <img src="static/images/figs/fig2_vB_atlas.png" alt="All 25 Pure Synthetic Worlds Across Six Disciplines" data-zoom="All 25 pure synthetic scientific worlds grouped across six disciplines, with pooled hidden collateral damage badges (D/T) and the unified air-gapped interface.">
+      <figcaption><b>Local success conceals hidden collateral damage in 24 of 25 pure synthetic worlds across six disciplines.</b> Each badge reports protected violations among local target successes pooled over ten agents across 4,500 main episodes under one unified air-gapped Python interface.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <h2 class="sec-title">Abstract</h2>
+    <p class="lead">A vision agent can change what it sees by choosing what to try next, yet static benchmarks rarely separate active evidence selection from passive image interpretation. We introduce <b>TinyLab</b>, an air-gapped benchmark of twenty-five pure synthetic scientific worlds across six disciplines where containerized agents run Python and request at most three score-free visual previews before committing controls to dual deterministic verifiers. Each world pairs a visible repair target with coupled preservation constraints so local fixes can silently break intact physics. Counterfactual probe replay on 27 auxiliary twin pairs shows as a positive control that probe choice drives accuracy under a fixed solver, dropping solving from <b>108/108 to 3/108</b> when swapped. Across ten frontier models and 9,000 paired episodes, end-to-end strict Pass@1 spans a <b>63-fold cliff from 69.3% to 1.1%</b> with <b>17.3% pooled collateral damage</b> across 24 worlds, four horizon regimes, and cross-field specialization where no leader sweeps all six fields.</p>
+  </div>
+</section>
+
+<section class="section pt-0" id="leaderboard">
+  <div class="container">
+    <h2 class="sec-title">Leaderboard</h2>
+    <p class="lead">Full 25-world evaluation across <b>9,000 paired episodes</b> (10 frontier models &times; 450 scenes under 100-turn / 30-minute protocol paired against 16-turn runs) alongside constructive Oracle, Blank/Default, and zero-oracle classical controls. Click any column header to sort.</p>
+
+    <div class="lb-controls">
+      <div class="seg-group" id="lb-filter">
+        <button class="seg-btn active" data-filter="all">All</button>
+        <button class="seg-btn" data-filter="model">10 Frontier Models</button>
+        <button class="seg-btn" data-filter="ctrl">Oracle &amp; Controls</button>
+      </div>
+      <span class="lb-hint">N = 450 scored scenes &middot; K = 3 score-free previews &middot; 100 turns / 1,800 s</span>
+    </div>
+
+    <div class="table-wrap">
+      <table class="lb" id="lb-table">
+        <thead>
+          <tr>
+            <th data-col="name">Agent / Control</th>
+            <th data-col="submits">Sub.</th>
+            <th data-col="pass1" class="sorted">Pass@1 &darr;</th>
+            <th data-col="pass_commit">Pass|Sub</th>
+            <th data-col="macro">6D Macro</th>
+            <th data-col="cd">Cond. CD</th>
+            <th data-col="d16">&Delta;16T</th>
+            <th data-col="math">Math</th>
+            <th data-col="phys">Phys</th>
+            <th data-col="chem">Chem</th>
+            <th data-col="bio">Bio</th>
+            <th data-col="earth">Earth</th>
+            <th data-col="econ">Econ</th>
+          </tr>
+        </thead>
+        <tbody id="lb-body"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section pt-0" id="worlds">
+  <div class="container">
+    <h2 class="sec-title">Six-Discipline Coverage &amp; 25-World Capability Map</h2>
+    <p class="lead">TinyLab spans <b>19 distinct native engines plus 1 shared nonlinear plant</b> across four transparent provenance cohorts: 6 shared-plant worlds, 6 pre-pilot native worlds, 7 pilot-screened worlds, and 6 pilot-free per-field engines held out as a selection-bias control (&rho; = 0.924).</p>
+
+    <div class="cov-strip">
+      <div class="cov-cell"><div class="cov-top"><span class="cov-dom">A. Mathematics</span><span class="cov-cnt">6 worlds &middot; 108 scenes</span></div><div class="cov-list"><b>V3D</b> (Voxel CAD), <b>FLD</b> (Origami), <b>GEC</b> (Apollonius), <b>LPX</b> (Polytope), <b>NET</b> (Geodesic Net), <b>CFX</b> (Confocal Conics)</div></div>
+      <div class="cov-cell"><div class="cov-top"><span class="cov-dom">B. Physics</span><span class="cov-cnt">6 worlds &middot; 108 scenes</span></div><div class="cov-list"><b>OPT</b> (5-Beam Optics), <b>CIR</b> (6-Dial Bridge), <b>MAG</b> (Lorentz), <b>WAV</b> (Wave PDE), <b>KIN</b> (Delayed Platoon), <b>IND</b> (EM Rails)</div></div>
+      <div class="cov-cell"><div class="cov-top"><span class="cov-dom">C. Chemistry</span><span class="cov-cnt">5 worlds &middot; 90 scenes</span></div><div class="cov-list"><b>TIT</b> (Acid-Base), <b>SPN</b> (Spinel XRD), <b>BRG</b> (Redox Bridge), <b>GAS</b> (Scrubber), <b>ION</b> (Electrodialysis)</div></div>
+      <div class="cov-cell"><div class="cov-top"><span class="cov-dom">D. Biology</span><span class="cov-cnt">3 worlds &middot; 54 scenes</span></div><div class="cov-list"><b>ECO</b> (6-Species Food Web), <b>MIC</b> (18-Regime Microscope), <b>ARC</b> (Neuro-Reflex Arc)</div></div>
+      <div class="cov-cell"><div class="cov-top"><span class="cov-dom">E. Earth &amp; Astronomy</span><span class="cov-cnt">3 worlds &middot; 54 scenes</span></div><div class="cov-list"><b>GEO</b> (RF Terrain LOS), <b>ISO</b> (Synoptic Isobars), <b>SOL</b> (Dual-Site Solar Ephemeris)</div></div>
+      <div class="cov-cell"><div class="cov-top"><span class="cov-dom">F. Economics</span><span class="cov-cnt">2 worlds &middot; 36 scenes</span></div><div class="cov-list"><b>MKT</b> (18-Regime 4-Staple Equilibrium), <b>COB</b> (6-Season Agricultural Cobweb)</div></div>
+    </div>
+
+    <figure class="fig">
+      <img src="static/images/figs/fig6_domain_map.png" alt="De-cluttered 25-World Capability Map" data-zoom="25-world capability discovery map across all 10 frontier models and the K=3 classical baseline (red dashed boxes mark universal bottlenecks NET and WAV).">
+      <figcaption><b>De-cluttered 25-world capability discovery map across all six disciplines.</b> Universal bottlenecks persist on 3D cuboid unfolding (<code>NET</code>, 5.6% max) and variable-density wave PDEs (<code>WAV</code>, 22.2% Astra/Sol, 0% all others), while the classical solver scores 0% across all 18 native nonlinear worlds.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section pt-0">
+  <div class="container">
+    <h2 class="sec-title">Results &amp; Analysis</h2>
+
+    <p class="lead"><b>Counterfactual probe replay proves active selection matters under one fixed solver.</b> Across 27 twin-instrument pairs spanning spectroscopy, balance, and reserves, swapping probes between visually identical twins while holding the task, solver (GPT-6.2 Sol, fresh context), and 2-probe budget fixed collapses exact solving from <b>108/108 (100%) to 3/108 (2.8%)</b> (&Delta; = +97.2&nbsp;pp, 95% CI [93.5, 100.0]).</p>
+    <figure class="fig">
+      <img src="static/images/figs/fig3_optG_large.png" alt="Counterfactual Twin-Instrument Replay" data-zoom="Counterfactual probe replay across all three auxiliary twin instruments (Spectrometer, Balance, Reserves), collapsing fixed-solver accuracy from 108/108 to 3/108.">
+      <figcaption><b>Changing only where the agent chooses to look collapses fixed-solver accuracy from 108/108 to 3/108.</b> Left to right: initial clue, matched adaptive probes, and swapped twin probes across all three auxiliary instruments.</figcaption>
+    </figure>
+
+    <p class="lead"><b>Causal feedback ladder &amp; resistance to zero-oracle black-box optimization.</b> On 36 shared-world scenes, open-loop shell execution scores <b>0.0%</b> across every model, and replacing sequential previews (<code>V</code>) with simultaneous batching (<code>VB</code>) drops pooled solving from 55/108 to 18/108. On 13 new multi-discipline worlds (234 scenes), zero-oracle scalar-residual controllers score <b>0.0%</b> at K=3 and at most <b>16.2%</b> even at K=24, compared to 72.6% for Astra at K=3.</p>
+    <figure class="fig">
+      <img src="static/images/figs/fig4_optA_metro.png" alt="Controlled Causal Ladder and Classical Baselines" data-zoom="Five-stage causal feedback ladder (I -> VB -> V -> VR -> S) and 13-new-world resistance check against zero-oracle scalar-residual solvers up to K=24.">
+      <figcaption><b>Controlled 16-turn causal ladder and zero-oracle numerical reference baselines.</b> Left: progression from open-loop bash and batching to sequential PNGs, readouts, and exact states. Right: frontier visual agents at K=3 vs. scalar-residual solvers up to K=24.</figcaption>
+    </figure>
+
+    <p class="lead"><b>Disciplinary specialization &amp; structural preservation collapse.</b> No single frontier leader sweeps all six disciplines: GPT-6.2 Sol leads Physics (77.8%), GPT-6.3 Astra leads Chemistry (72.2%), Biology (72.2%), and Earth (77.8%), and Gemini 4 Neon sweeps Economics (100.0%). On <code>NET</code>, Astra reaches the visible target on 100% of scenes yet passes strict coupled preservation on only 5.6% (84/87 pooled local fixes break counterweights).</p>
+    <figure class="fig">
+      <img src="static/images/figs/fig4_specialization_preservation.png" alt="Six-Discipline Specialization and NET Preservation Collapse" data-zoom="Six-discipline Pass@1 specialization matrix (gold boxes mark field #1) and structural preservation collapse on NET (T -> Y).">
+      <figcaption><b>Six-discipline specialization matrix and structural preservation collapse on <code>NET</code>.</b> Left: discipline Pass@1 across top six models. Right: target fix <i>T</i> vs. strict pass <i>Y</i> on <code>NET</code> and preview-to-commit CD recovery.</figcaption>
+    </figure>
+
+    <p class="lead"><b>Four horizon regimes &amp; trajectory forensics.</b> Pairing 16-turn and 100-turn runs isolates adaptive climbers (Neon +8.4 pp, Qwen4 +5.8 pp), short-horizon committers (Opus 8.4 turns), 100-turn analysis paralysis (DeepSeek 77.6% cap hits), and wall-clock timeout thrashing (MiniMax 44.7%, HY4 50.7%).</p>
+    <figure class="fig">
+      <img src="static/images/figs/fig3_horizon_regimes.png" alt="Four Behavioral Horizon Regimes" data-zoom="Paired 100-turn minus 16-turn shifts and termination/paralysis breakdown across all 450 scenes.">
+      <figcaption><b>Extending the turn limit from 16 to 100 under a 1,800-second clock isolates four behavioral horizon regimes.</b></figcaption>
+    </figure>
+
+    <figure class="fig narrow">
+      <img src="static/images/figs/fig8_case_studies_col.png" alt="Three-Discipline Trajectory Case Studies" data-zoom="Three-discipline case studies comparing GPT-6.3 Astra passes against Claude Opus 5.5 failures on NET_113, MIC_103, and BRG_101.">
+      <figcaption><b>Three-discipline trajectory case studies: Astra passes vs. Opus failures</b> on <code>NET_113</code> (Math), <code>MIC_103</code> (Biology), and <code>BRG_101</code> (Chemistry).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section pt-0" id="get-started">
+  <div class="container">
+    <h2 class="sec-title">Get Started</h2>
+    <p class="lead">Install the standalone <code>tinylab-bench</code> package to reproduce archived scoreboards, verify all 25 procedural worlds (Oracle 100% / Default 0%), or evaluate OpenAI-compatible vision agents inside the air-gapped Harbor container.</p>
+<pre class="code"><button class="copy-btn" data-copy>Copy</button><code>pip install -e .
+
+# 1. Reproduce paper tables &amp; counterfactual replay metrics from archived JSON
+tinylab report
+
+# 2. Run constructive witness checks across all 25 worlds (Oracle 100% / Default 0%)
+tinylab verify --per-world 1
+
+# 3. Render initial &amp; oracle scenes for any world
+tinylab render --world NET --index 113 --out-dir ./demo_net</code></pre>
+
+    <h3 class="sec-title" style="margin-top:1.7rem;font-size:1.02rem;">Citation</h3>
+<pre class="code"><button class="copy-btn" data-copy>Copy</button><code>@inproceedings{tinylab2027,
+  title     = {TinyLab: Can Simple Synthetic Worlds Measure Agentic Vision?},
+  author    = {Anonymous Authors},
+  booktitle = {TBD},
+  year      = {2027}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container has-text-centered">
+    <p>TinyLab Benchmark &middot; Static site layout inspired by <a href="https://openraiser.github.io/BDFE/" target="_blank">BDFE</a> &middot; <a href="explorer.html">Data &amp; Trajectories Explorer</a></p>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lb-close" aria-label="Close">&times;</button>
+  <img id="lb-img" src="" alt="">
+  <div class="lightbox-cap" id="lb-cap"></div>
+</div>
+
+<script>
+(async function () {
+  const data = await (await fetch("static/data/site_data.json")).json();
+  const ICONS = {
+    "gpt-6.3-astra": "static/images/icons/openai.png",
+    "gpt-6.2-sol": "static/images/icons/openai.png",
+    "gemini-4-neon": "static/images/icons/google-gemini.png",
+    "claude-opus-5.5": "static/images/icons/anthropic-claude.png",
+    "qwen4-max": "static/images/icons/alibaba-qwen.png",
+    "kimi-k3.1-pro": "static/images/icons/moonshot-kimi.png",
+    "deepseek-v4.1-flash": "static/images/icons/deepseek.png",
+    "minimax-m4": "static/images/icons/minimax.png",
+    "glm-5.4": "static/images/icons/zhipu-glm.png",
+    "hy4": "static/images/icons/tencent-hunyuan.png",
+  };
+  const ALL_MODELS = [
+    ["gpt-6.3-astra", "GPT-6.3 Astra"],
+    ["gpt-6.2-sol", "GPT-6.2 Sol"],
+    ["gemini-4-neon", "Gemini 4 Neon"],
+    ["claude-opus-5.5", "Claude Opus 5.5"],
+    ["qwen4-max", "Qwen4 Max"],
+    ["kimi-k3.1-pro", "Kimi K3.1 Pro"],
+    ["deepseek-v4.1-flash", "DeepSeek V4.1 Flash"],
+    ["minimax-m4", "MiniMax M4"],
+    ["glm-5.4", "GLM-5.4"],
+    ["hy4", "HY4"],
+  ];
+
+  // Lightbox
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lb-img");
+  const lbCap = document.getElementById("lb-cap");
+  function openLB(src, cap) { lbImg.src = src; lbCap.textContent = cap || ""; lb.classList.add("open"); }
+  document.getElementById("lb-close").onclick = () => lb.classList.remove("open");
+  lb.onclick = (e) => { if (e.target === lb) lb.classList.remove("open"); };
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") lb.classList.remove("open"); });
+  document.querySelectorAll("[data-zoom]").forEach((img) => {
+    img.addEventListener("click", () => openLB(img.src, img.dataset.zoom));
+  });
+
+  // Copy buttons
+  document.querySelectorAll("[data-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const txt = btn.nextElementSibling.textContent;
+      navigator.clipboard.writeText(txt).then(() => {
+        btn.textContent = "Copied!";
+        setTimeout(() => (btn.textContent = "Copy"), 1500);
+      });
+    });
+  });
+
+  // 1. Interactive 25-World Case Explorer
+  const casesByFam = Object.fromEntries(data.cases.map((c) => [c.family, c]));
+  const worldsByCode = Object.fromEntries(data.worlds.map((w) => [w.code, w]));
+  let activeDisc = "all";
+  let activeCode = "NET";
+  let showAllModels = true;
+
+  const tabsEl = document.getElementById("task-tabs");
+  const titleEl = document.getElementById("exp-title");
+  const metaEl = document.getElementById("exp-meta");
+  const deepLink = document.getElementById("exp-deep-link");
+  const gridEl = document.getElementById("exp-grid");
+  const noteEl = document.getElementById("exp-note");
+  const toggleBtn = document.getElementById("toggle-models-btn");
+
+  toggleBtn.onclick = () => {
+    showAllModels = !showAllModels;
+    toggleBtn.textContent = showAllModels
+      ? "View: All 10 Models (Switch to Top 4)"
+      : "View: Top 4 Models (Switch to All 10)";
+    renderCase();
+  };
+
+  function renderTabs() {
+    const list = data.worlds.filter((w) => activeDisc === "all" || w.disc === activeDisc);
+    if (!list.some((w) => w.code === activeCode)) activeCode = list[0].code;
+    tabsEl.innerHTML = "";
+    list.forEach((w) => {
+      const b = document.createElement("button");
+      b.className = "task-tab" + (w.code === activeCode ? " active" : "");
+      b.innerHTML = `${w.code}<small>${w.title}</small>`;
+      b.onclick = () => { activeCode = w.code; renderTabs(); renderCase(); };
+      tabsEl.appendChild(b);
+    });
+  }
+
+  function renderCase() {
+    const w = worldsByCode[activeCode];
+    const c = casesByFam[activeCode];
+    if (!w || !c) return;
+    titleEl.textContent = `${w.code} · ${w.title} (${c.task_id}, ${c.difficulty})`;
+    metaEl.textContent = `${w.disc_short} · ${w.cohort} · ${w.controls} · Pooled CD ${w.pooled_d}/${w.pooled_t}`;
+    deepLink.href = `explorer.html?world=${w.code}`;
+    gridEl.innerHTML = "";
+    gridEl.classList.toggle("cols-5", !showAllModels);
+
+    // Reference card(s): Initial + Oracle (in All-10 mode = 12 cards = 4x3) or Oracle only (in Top-4 mode = 5 cards)
+    const refCards = showAllModels
+      ? [
+          { title: "Initial Fault", pillCls: "neu", pillTxt: "u = 0", src: c.init_img, m1: "Starting Diagram", m2: `${c.control_names.length} controls` },
+          { title: "Verified Oracle", pillCls: "pass", pillTxt: "T✓ P✓", src: c.oracle_img, m1: "Constructive Pass", m2: `${c.control_names.length} controls` },
+        ]
+      : [
+          { title: "Verified Oracle", pillCls: "pass", pillTxt: "T✓ P✓", src: c.oracle_img, m1: "Constructive Pass", m2: `${c.control_names.length} controls` },
+        ];
+    refCards.forEach((rc) => {
+      const el = document.createElement("div");
+      el.className = "exp-card";
+      el.innerHTML = `
+        <div class="exp-head">
+          <span class="m-name">${rc.title}</span>
+          <span class="pill ${rc.pillCls}">${rc.pillTxt}</span>
+        </div>
+        <div class="exp-imgbox"><img src="${rc.src}" alt="${c.task_id} ${rc.title}"></div>
+        <div class="exp-m1">${rc.m1}</div>
+        <div class="exp-m2">${rc.m2}</div>
+      `;
+      el.querySelector(".exp-imgbox").onclick = () => openLB(rc.src, `${c.task_id} · ${rc.title}`);
+      gridEl.appendChild(el);
+    });
+
+    const modelsToShow = showAllModels ? ALL_MODELS : ALL_MODELS.slice(0, 4);
+    modelsToShow.forEach(([mid, mname]) => {
+      const tr = (c.trajectories || {})[mid];
+      const sc = (c.all_scores || []).find((x) => x.id === mid) || {};
+      const steps = tr ? tr.steps || [] : [];
+      const finalStep = steps.length ? steps[steps.length - 1] : null;
+      const imgSrc = finalStep ? finalStep.img : c.init_img;
+      const passed = !!sc.s4;
+      const isCD = !!sc.cd;
+      const noSnap = !finalStep;
+      const pillCls = passed ? "pass" : (isCD ? "cd" : "fail");
+      const pillTxt = passed ? "PASS" : (isCD ? "FAIL · CD" : (sc.err ? "ERR" : "FAIL"));
+      const tpTxt = noSnap ? `No snapshot · ${sc.turns || 0}t` : `T${sc.s1 ? "✓" : "✗"} P${sc.s2 ? "✓" : "✗"} · ${sc.turns || 0}t`;
+      const m2Txt = `${sc.previews_used ?? 0} prev · ${sc.wall_sec ? Math.round(sc.wall_sec) + "s" : "—"}${noSnap ? " (u=0)" : ""}`;
+      const card = document.createElement("div");
+      card.className = "exp-card";
+      card.innerHTML = `
+        <div class="exp-head">
+          <img class="m-ico" src="${ICONS[mid]}" alt="">
+          <span class="m-name">${mname}</span>
+          <span class="pill ${pillCls}">${pillTxt}</span>
+        </div>
+        <div class="exp-imgbox"><img src="${imgSrc}" alt="${mname} on ${c.task_id}"></div>
+        <div class="exp-m1">${tpTxt}</div>
+        <div class="exp-m2">${m2Txt}</div>
+      `;
+      card.querySelector(".exp-imgbox").onclick = () => openLB(imgSrc, `${c.task_id} · ${mname} (${pillTxt}, ${tpTxt})`);
+      gridEl.appendChild(card);
+    });
+
+    noteEl.innerHTML = `<b>${w.code} (${w.title}):</b> ${w.desc} <b>100-Turn Pass@1:</b> Astra ${w.astra.toFixed(1)}% &middot; Sol ${w.sol.toFixed(1)}% &middot; Neon ${w.neon.toFixed(1)}% &middot; Opus ${w.opus.toFixed(1)}%.`;
+  }
+
+  document.querySelectorAll("#disc-filter .seg-btn").forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll("#disc-filter .seg-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      activeDisc = b.dataset.disc;
+      renderTabs();
+      renderCase();
+    };
+  });
+  renderTabs();
+  renderCase();
+
+  // 2. Sortable Leaderboard
+  const CONTROLS = [
+    { id: "oracle", name: "Constructive Oracle", ico: "", kind: "ctrl", submits: 450, pass1: 100.0, pass_commit: 100.0, macro: 100.0, cd: 0.0, d16: null, math: 100.0, phys: 100.0, chem: 100.0, bio: 100.0, earth: 100.0, econ: 100.0 },
+    { id: "classical", name: "Classical Baseline (K=3)*", ico: "", kind: "ctrl", submits: 450, pass1: 17.1, pass_commit: 17.1, macro: 13.7, cd: null, d16: null, math: 38.9, phys: 23.1, chem: 0.0, bio: 0.0, earth: 18.5, econ: 0.0 },
+    { id: "blank", name: "Blank / Default Controls", ico: "", kind: "ctrl", submits: 0, pass1: 0.0, pass_commit: null, macro: 0.0, cd: 0.0, d16: null, math: 0.0, phys: 0.0, chem: 0.0, bio: 0.0, earth: 0.0, econ: 0.0 },
+  ];
+  const allRows = [...data.leaderboard, ...CONTROLS];
+  let lbFilter = "all";
+  let sortCol = "pass1";
+  let sortDesc = true;
+
+  function fmtNum(v, sign = false) {
+    if (v === null || v === undefined) return "—";
+    const s = Number(v).toFixed(1);
+    return sign && v > 0 ? "+" + s : s;
+  }
+
+  function renderLB() {
+    const rows = allRows.filter((r) => lbFilter === "all" || r.kind === lbFilter).slice();
+    rows.sort((a, b) => {
+      if (sortCol === "name") return sortDesc ? b.name.localeCompare(a.name) : a.name.localeCompare(b.name);
+      const va = a[sortCol] ?? -999, vb = b[sortCol] ?? -999;
+      return sortDesc ? vb - va : va - vb;
+    });
+    const tbody = document.getElementById("lb-body");
+    tbody.innerHTML = rows.map((r) => {
+      const cls = r.kind === "ctrl" ? "hl-ctrl" : (r.pass1 >= 60 ? "hl-top" : "");
+      const ico = r.ico ? `<img src="static/images/icons/${r.ico}" alt="">` : "";
+      const d16Cls = r.d16 > 0 ? "pos" : (r.d16 < 0 ? "neg" : "");
+      return `<tr class="${cls}">
+        <td><span class="mcell">${ico}${r.name}</span></td>
+        <td>${r.submits}</td>
+        <td><b>${fmtNum(r.pass1)}</b></td>
+        <td>${fmtNum(r.pass_commit)}</td>
+        <td>${fmtNum(r.macro)}</td>
+        <td>${fmtNum(r.cd)}</td>
+        <td class="${d16Cls}">${fmtNum(r.d16, true)}</td>
+        <td>${fmtNum(r.math)}</td>
+        <td>${fmtNum(r.phys)}</td>
+        <td>${fmtNum(r.chem)}</td>
+        <td>${fmtNum(r.bio)}</td>
+        <td>${fmtNum(r.earth)}</td>
+        <td>${fmtNum(r.econ)}</td>
+      </tr>`;
+    }).join("");
+  }
+
+  document.querySelectorAll("#lb-filter .seg-btn").forEach((b) => {
+    b.onclick = () => {
+      document.querySelectorAll("#lb-filter .seg-btn").forEach((x) => x.classList.remove("active"));
+      b.classList.add("active");
+      lbFilter = b.dataset.filter;
+      renderLB();
+    };
+  });
+  document.querySelectorAll("#lb-table thead th").forEach((th) => {
+    th.onclick = () => {
+      const col = th.dataset.col;
+      if (sortCol === col) sortDesc = !sortDesc;
+      else { sortCol = col; sortDesc = col !== "cd" && col !== "name"; }
+      document.querySelectorAll("#lb-table thead th").forEach((x) => x.classList.remove("sorted"));
+      th.classList.add("sorted");
+      renderLB();
+    };
+  });
+  renderLB();
+})();
+</script>
+</body>
+</html>

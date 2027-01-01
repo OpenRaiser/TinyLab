@@ -1,0 +1,3053 @@
+{
+  "sub36_5stage": {
+    "gpt-6.3-astra": {
+      "tracks": {
+        "I": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 30,
+          "s0_pct": 83.3,
+          "s1_pass": 0,
+          "s1_pct": 0.0,
+          "s2_pass": 3,
+          "s2_pct": 8.3,
+          "s3_pass": 22,
+          "s3_pct": 61.1,
+          "s4_pass": 0,
+          "s4_pct": 0.0,
+          "ci95": [
+            0.0,
+            9.6
+          ],
+          "clean_n": 30,
+          "clean_pass": 0,
+          "clean_pct": 0.0,
+          "exc_n": 0,
+          "pb_n": 3,
+          "te_n": 3,
+          "cd_uncond_n": 0,
+          "cd_uncond_pct": 0.0,
+          "cd_cond_pct": null,
+          "ever_cd_n": 0,
+          "ever_cd_pct": 0.0,
+          "rec_cd_n": 0,
+          "rec_cd_pct": null,
+          "p_curve_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unobs_commit_pass_n": 0,
+          "unobs_commit_share_pct": null,
+          "valid_verifier_agree_pct": 100.0,
+          "valid_verifier_n": 30,
+          "mean_previews": 0.0,
+          "mean_turns": 11.56,
+          "mean_bash": 7.97,
+          "mean_wall_sec": 456.4,
+          "mean_in_tok": 100475,
+          "mean_out_tok": 26612,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 16.7,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                24.2
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                24.2
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                24.2
+              ]
+            }
+          }
+        },
+        "VB": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 32,
+          "s0_pct": 88.9,
+          "s1_pass": 10,
+          "s1_pct": 27.8,
+          "s2_pass": 11,
+          "s2_pct": 30.6,
+          "s3_pass": 27,
+          "s3_pct": 75.0,
+          "s4_pass": 7,
+          "s4_pct": 19.4,
+          "ci95": [
+            11.1,
+            27.8
+          ],
+          "clean_n": 33,
+          "clean_pass": 7,
+          "clean_pct": 21.2,
+          "exc_n": 0,
+          "pb_n": 2,
+          "te_n": 1,
+          "cd_uncond_n": 3,
+          "cd_uncond_pct": 8.3,
+          "cd_cond_pct": 30.0,
+          "ever_cd_n": 4,
+          "ever_cd_pct": 11.1,
+          "rec_cd_n": 2,
+          "rec_cd_pct": 50.0,
+          "p_curve_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unobs_commit_pass_n": 7,
+          "unobs_commit_share_pct": 100.0,
+          "valid_verifier_agree_pct": 100.0,
+          "valid_verifier_n": 32,
+          "mean_previews": 2.75,
+          "mean_turns": 14.61,
+          "mean_bash": 9.53,
+          "mean_wall_sec": 724.7,
+          "mean_in_tok": 183688,
+          "mean_out_tok": 39316,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                0.0,
+                66.7
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 2.5
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 3,
+              "s4_pct": 50.0,
+              "ci95": [
+                16.7,
+                83.3
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 3.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 16.7,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 2.0
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 16.7,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 4,
+              "s4_pct": 33.3,
+              "ci95": [
+                16.7,
+                50.0
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 1,
+              "s4_pct": 8.3,
+              "ci95": [
+                0.0,
+                16.7
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 2,
+              "s4_pct": 16.7,
+              "ci95": [
+                0.0,
+                33.3
+              ]
+            }
+          }
+        },
+        "V": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 33,
+          "s0_pct": 91.7,
+          "s1_pass": 25,
+          "s1_pct": 69.4,
+          "s2_pass": 26,
+          "s2_pct": 72.2,
+          "s3_pass": 33,
+          "s3_pct": 91.7,
+          "s4_pass": 23,
+          "s4_pct": 63.9,
+          "ci95": [
+            58.3,
+            69.4
+          ],
+          "clean_n": 33,
+          "clean_pass": 23,
+          "clean_pct": 69.7,
+          "exc_n": 0,
+          "pb_n": 3,
+          "te_n": 0,
+          "cd_uncond_n": 2,
+          "cd_uncond_pct": 5.6,
+          "cd_cond_pct": 8.0,
+          "ever_cd_n": 7,
+          "ever_cd_pct": 19.4,
+          "rec_cd_n": 7,
+          "rec_cd_pct": 100.0,
+          "p_curve_pct": [
+            0.0,
+            5.6,
+            38.9,
+            38.9
+          ],
+          "unobs_commit_pass_n": 9,
+          "unobs_commit_share_pct": 39.1,
+          "valid_verifier_agree_pct": 100.0,
+          "valid_verifier_n": 33,
+          "mean_previews": 2.83,
+          "mean_turns": 14.22,
+          "mean_bash": 7.92,
+          "mean_wall_sec": 447.0,
+          "mean_in_tok": 153845,
+          "mean_out_tok": 26170,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 5,
+              "s4_pct": 83.3,
+              "ci95": [
+                66.7,
+                100.0
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 2.67
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 5,
+              "s4_pct": 83.3,
+              "ci95": [
+                66.7,
+                100.0
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 2.67
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                66.7,
+                66.7
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                66.7,
+                66.7
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 3.0
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 3,
+              "s4_pct": 50.0,
+              "ci95": [
+                33.3,
+                66.7
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 2.67
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 12,
+              "s4_pct": 100.0,
+              "ci95": [
+                75.8,
+                100.0
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 8,
+              "s4_pct": 66.7,
+              "ci95": [
+                50.0,
+                83.3
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 3,
+              "s4_pct": 25.0,
+              "ci95": [
+                16.7,
+                33.3
+              ]
+            }
+          }
+        },
+        "VR": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 30,
+          "s0_pct": 83.3,
+          "s1_pass": 21,
+          "s1_pct": 58.3,
+          "s2_pass": 23,
+          "s2_pct": 63.9,
+          "s3_pass": 30,
+          "s3_pct": 83.3,
+          "s4_pass": 20,
+          "s4_pct": 55.6,
+          "ci95": [
+            47.2,
+            63.9
+          ],
+          "clean_n": 30,
+          "clean_pass": 20,
+          "clean_pct": 66.7,
+          "exc_n": 0,
+          "pb_n": 0,
+          "te_n": 6,
+          "cd_uncond_n": 1,
+          "cd_uncond_pct": 2.8,
+          "cd_cond_pct": 4.8,
+          "ever_cd_n": 4,
+          "ever_cd_pct": 11.1,
+          "rec_cd_n": 3,
+          "rec_cd_pct": 75.0,
+          "p_curve_pct": [
+            0.0,
+            5.6,
+            41.7,
+            41.7
+          ],
+          "unobs_commit_pass_n": 6,
+          "unobs_commit_share_pct": 30.0,
+          "valid_verifier_agree_pct": 100.0,
+          "valid_verifier_n": 30,
+          "mean_previews": 2.83,
+          "mean_turns": 13.36,
+          "mean_bash": 8.67,
+          "mean_wall_sec": 706.5,
+          "mean_in_tok": 164517,
+          "mean_out_tok": 16989,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 5,
+              "s4_pct": 83.3,
+              "ci95": [
+                66.7,
+                100.0
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 100.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 2.83
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                33.3,
+                100.0
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 3,
+              "s4_pct": 50.0,
+              "ci95": [
+                33.3,
+                66.7
+              ],
+              "s1_pct": 50.0,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                66.7,
+                66.7
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 3.0
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                0.0,
+                66.7
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 2.67
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 2.5
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 9,
+              "s4_pct": 75.0,
+              "ci95": [
+                58.3,
+                91.7
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 8,
+              "s4_pct": 66.7,
+              "ci95": [
+                50.0,
+                83.3
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 3,
+              "s4_pct": 25.0,
+              "ci95": [
+                16.7,
+                33.3
+              ]
+            }
+          }
+        },
+        "S": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 34,
+          "s0_pct": 94.4,
+          "s1_pass": 25,
+          "s1_pct": 69.4,
+          "s2_pass": 25,
+          "s2_pct": 69.4,
+          "s3_pass": 33,
+          "s3_pct": 91.7,
+          "s4_pass": 20,
+          "s4_pct": 55.6,
+          "ci95": [
+            47.2,
+            63.9
+          ],
+          "clean_n": 34,
+          "clean_pass": 20,
+          "clean_pct": 58.8,
+          "exc_n": 0,
+          "pb_n": 0,
+          "te_n": 2,
+          "cd_uncond_n": 4,
+          "cd_uncond_pct": 11.1,
+          "cd_cond_pct": 16.0,
+          "ever_cd_n": 7,
+          "ever_cd_pct": 19.4,
+          "rec_cd_n": 4,
+          "rec_cd_pct": 57.1,
+          "p_curve_pct": [
+            0.0,
+            19.4,
+            50.0,
+            50.0
+          ],
+          "unobs_commit_pass_n": 4,
+          "unobs_commit_share_pct": 20.0,
+          "valid_verifier_agree_pct": 97.06,
+          "valid_verifier_n": 34,
+          "mean_previews": 2.97,
+          "mean_turns": 14.58,
+          "mean_bash": 9.33,
+          "mean_wall_sec": 524.3,
+          "mean_in_tok": 156708,
+          "mean_out_tok": 27943,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                0.0,
+                66.7
+              ],
+              "s1_pct": 50.0,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 6,
+              "s4_pct": 100.0,
+              "ci95": [
+                61.0,
+                100.0
+              ],
+              "s1_pct": 100.0,
+              "s2_pct": 100.0,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                66.7,
+                66.7
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 5,
+              "s4_pct": 83.3,
+              "ci95": [
+                66.7,
+                100.0
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 50.0,
+              "mean_previews": 2.83
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 1,
+              "s4_pct": 16.7,
+              "ci95": [
+                0.0,
+                33.3
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 3.0
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 9,
+              "s4_pct": 75.0,
+              "ci95": [
+                66.7,
+                83.3
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 7,
+              "s4_pct": 58.3,
+              "ci95": [
+                50.0,
+                66.7
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 4,
+              "s4_pct": 33.3,
+              "ci95": [
+                16.7,
+                50.0
+              ]
+            }
+          }
+        }
+      },
+      "contrasts": {
+        "VB_vs_I": {
+          "n": 36,
+          "a_pass": 7,
+          "b_pass": 0,
+          "a_pct": 19.44,
+          "b_pct": 0.0,
+          "delta_pp": 19.44,
+          "ci95_pp": [
+            11.1,
+            27.8
+          ],
+          "wins": 7,
+          "losses": 0,
+          "exact_p": 0.015625
+        },
+        "V_vs_VB": {
+          "n": 36,
+          "a_pass": 23,
+          "b_pass": 7,
+          "a_pct": 63.89,
+          "b_pct": 19.44,
+          "delta_pp": 44.44,
+          "ci95_pp": [
+            36.1,
+            52.8
+          ],
+          "wins": 16,
+          "losses": 0,
+          "exact_p": 3.0517578125e-05
+        },
+        "VR_vs_V": {
+          "n": 36,
+          "a_pass": 20,
+          "b_pass": 23,
+          "a_pct": 55.56,
+          "b_pct": 63.89,
+          "delta_pp": -8.33,
+          "ci95_pp": [
+            -19.4,
+            2.8
+          ],
+          "wins": 2,
+          "losses": 5,
+          "exact_p": 0.453125
+        },
+        "S_vs_VR": {
+          "n": 36,
+          "a_pass": 20,
+          "b_pass": 20,
+          "a_pct": 55.56,
+          "b_pct": 55.56,
+          "delta_pp": 0.0,
+          "ci95_pp": [
+            -8.3,
+            8.3
+          ],
+          "wins": 4,
+          "losses": 4,
+          "exact_p": 1.0
+        },
+        "S_vs_V": {
+          "n": 36,
+          "a_pass": 20,
+          "b_pass": 23,
+          "a_pct": 55.56,
+          "b_pct": 63.89,
+          "delta_pp": -8.33,
+          "ci95_pp": [
+            -13.9,
+            -2.8
+          ],
+          "wins": 2,
+          "losses": 5,
+          "exact_p": 0.453125
+        },
+        "V_vs_I": {
+          "n": 36,
+          "a_pass": 23,
+          "b_pass": 0,
+          "a_pct": 63.89,
+          "b_pct": 0.0,
+          "delta_pp": 63.89,
+          "ci95_pp": [
+            58.3,
+            69.4
+          ],
+          "wins": 23,
+          "losses": 0,
+          "exact_p": 2.384185791015625e-07
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "tracks": {
+        "I": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 34,
+          "s0_pct": 94.4,
+          "s1_pass": 1,
+          "s1_pct": 2.8,
+          "s2_pass": 2,
+          "s2_pct": 5.6,
+          "s3_pass": 24,
+          "s3_pct": 66.7,
+          "s4_pass": 0,
+          "s4_pct": 0.0,
+          "ci95": [
+            0.0,
+            9.6
+          ],
+          "clean_n": 34,
+          "clean_pass": 0,
+          "clean_pct": 0.0,
+          "exc_n": 0,
+          "pb_n": 2,
+          "te_n": 0,
+          "cd_uncond_n": 1,
+          "cd_uncond_pct": 2.8,
+          "cd_cond_pct": 100.0,
+          "ever_cd_n": 0,
+          "ever_cd_pct": 0.0,
+          "rec_cd_n": 0,
+          "rec_cd_pct": null,
+          "p_curve_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unobs_commit_pass_n": 0,
+          "unobs_commit_share_pct": null,
+          "valid_verifier_agree_pct": 100.0,
+          "valid_verifier_n": 34,
+          "mean_previews": 0.0,
+          "mean_turns": 13.53,
+          "mean_bash": 10.42,
+          "mean_wall_sec": 220.9,
+          "mean_in_tok": 128903,
+          "mean_out_tok": 12048,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 16.7,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 16.7,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 16.7,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                24.2
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                24.2
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                24.2
+              ]
+            }
+          }
+        },
+        "VB": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 34,
+          "s0_pct": 94.4,
+          "s1_pass": 10,
+          "s1_pct": 27.8,
+          "s2_pass": 18,
+          "s2_pct": 50.0,
+          "s3_pass": 30,
+          "s3_pct": 83.3,
+          "s4_pass": 10,
+          "s4_pct": 27.8,
+          "ci95": [
+            22.2,
+            33.3
+          ],
+          "clean_n": 34,
+          "clean_pass": 10,
+          "clean_pct": 29.4,
+          "exc_n": 0,
+          "pb_n": 2,
+          "te_n": 0,
+          "cd_uncond_n": 0,
+          "cd_uncond_pct": 0.0,
+          "cd_cond_pct": 0.0,
+          "ever_cd_n": 2,
+          "ever_cd_pct": 5.6,
+          "rec_cd_n": 0,
+          "rec_cd_pct": 0.0,
+          "p_curve_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unobs_commit_pass_n": 10,
+          "unobs_commit_share_pct": 100.0,
+          "valid_verifier_agree_pct": 97.06,
+          "valid_verifier_n": 34,
+          "mean_previews": 2.83,
+          "mean_turns": 15.17,
+          "mean_bash": 12.42,
+          "mean_wall_sec": 332.8,
+          "mean_in_tok": 219850,
+          "mean_out_tok": 16907,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 100.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 5,
+              "s4_pct": 83.3,
+              "ci95": [
+                66.7,
+                100.0
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 2.5
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 1,
+              "s4_pct": 16.7,
+              "ci95": [
+                0.0,
+                33.3
+              ],
+              "s1_pct": 16.7,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 2.5
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 3.0
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 5,
+              "s4_pct": 41.7,
+              "ci95": [
+                33.3,
+                50.0
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 2,
+              "s4_pct": 16.7,
+              "ci95": [
+                16.7,
+                16.7
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 3,
+              "s4_pct": 25.0,
+              "ci95": [
+                16.7,
+                33.3
+              ]
+            }
+          }
+        },
+        "V": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 35,
+          "s0_pct": 97.2,
+          "s1_pass": 23,
+          "s1_pct": 63.9,
+          "s2_pass": 26,
+          "s2_pct": 72.2,
+          "s3_pass": 35,
+          "s3_pct": 97.2,
+          "s4_pass": 22,
+          "s4_pct": 61.1,
+          "ci95": [
+            52.8,
+            69.4
+          ],
+          "clean_n": 35,
+          "clean_pass": 22,
+          "clean_pct": 62.9,
+          "exc_n": 0,
+          "pb_n": 1,
+          "te_n": 0,
+          "cd_uncond_n": 1,
+          "cd_uncond_pct": 2.8,
+          "cd_cond_pct": 4.3,
+          "ever_cd_n": 8,
+          "ever_cd_pct": 22.2,
+          "rec_cd_n": 7,
+          "rec_cd_pct": 87.5,
+          "p_curve_pct": [
+            0.0,
+            8.3,
+            38.9,
+            38.9
+          ],
+          "unobs_commit_pass_n": 8,
+          "unobs_commit_share_pct": 36.4,
+          "valid_verifier_agree_pct": 97.14,
+          "valid_verifier_n": 35,
+          "mean_previews": 2.94,
+          "mean_turns": 14.56,
+          "mean_bash": 9.75,
+          "mean_wall_sec": 228.3,
+          "mean_in_tok": 163675,
+          "mean_out_tok": 10636,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 5,
+              "s4_pct": 83.3,
+              "ci95": [
+                66.7,
+                100.0
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 100.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 6,
+              "s4_pct": 100.0,
+              "ci95": [
+                61.0,
+                100.0
+              ],
+              "s1_pct": 100.0,
+              "s2_pct": 100.0,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 3.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                0.0,
+                66.7
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 2.67
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                66.7,
+                66.7
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 3.0
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 3,
+              "s4_pct": 50.0,
+              "ci95": [
+                33.3,
+                66.7
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 11,
+              "s4_pct": 91.7,
+              "ci95": [
+                83.3,
+                100.0
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 7,
+              "s4_pct": 58.3,
+              "ci95": [
+                41.7,
+                75.0
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 4,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ]
+            }
+          }
+        },
+        "VR": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 32,
+          "s0_pct": 88.9,
+          "s1_pass": 23,
+          "s1_pct": 63.9,
+          "s2_pass": 24,
+          "s2_pct": 66.7,
+          "s3_pass": 32,
+          "s3_pct": 88.9,
+          "s4_pass": 21,
+          "s4_pct": 58.3,
+          "ci95": [
+            52.8,
+            63.9
+          ],
+          "clean_n": 32,
+          "clean_pass": 21,
+          "clean_pct": 65.6,
+          "exc_n": 0,
+          "pb_n": 4,
+          "te_n": 0,
+          "cd_uncond_n": 2,
+          "cd_uncond_pct": 5.6,
+          "cd_cond_pct": 8.7,
+          "ever_cd_n": 3,
+          "ever_cd_pct": 8.3,
+          "rec_cd_n": 2,
+          "rec_cd_pct": 66.7,
+          "p_curve_pct": [
+            0.0,
+            11.1,
+            44.4,
+            44.4
+          ],
+          "unobs_commit_pass_n": 5,
+          "unobs_commit_share_pct": 23.8,
+          "valid_verifier_agree_pct": 100.0,
+          "valid_verifier_n": 32,
+          "mean_previews": 2.75,
+          "mean_turns": 12.81,
+          "mean_bash": 8.39,
+          "mean_wall_sec": 202.1,
+          "mean_in_tok": 160015,
+          "mean_out_tok": 9005,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 5,
+              "s4_pct": 83.3,
+              "ci95": [
+                66.7,
+                100.0
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 2.5
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 6,
+              "s4_pct": 100.0,
+              "ci95": [
+                61.0,
+                100.0
+              ],
+              "s1_pct": 100.0,
+              "s2_pct": 100.0,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 50.0,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 2.5
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                66.7,
+                66.7
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 2.67
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                0.0,
+                66.7
+              ],
+              "s1_pct": 50.0,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 2.83
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 11,
+              "s4_pct": 91.7,
+              "ci95": [
+                83.3,
+                100.0
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 7,
+              "s4_pct": 58.3,
+              "ci95": [
+                50.0,
+                66.7
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 3,
+              "s4_pct": 25.0,
+              "ci95": [
+                16.7,
+                33.3
+              ]
+            }
+          }
+        },
+        "S": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 32,
+          "s0_pct": 88.9,
+          "s1_pass": 23,
+          "s1_pct": 63.9,
+          "s2_pass": 22,
+          "s2_pct": 61.1,
+          "s3_pass": 30,
+          "s3_pct": 83.3,
+          "s4_pass": 20,
+          "s4_pct": 55.6,
+          "ci95": [
+            47.2,
+            63.9
+          ],
+          "clean_n": 32,
+          "clean_pass": 20,
+          "clean_pct": 62.5,
+          "exc_n": 0,
+          "pb_n": 4,
+          "te_n": 0,
+          "cd_uncond_n": 3,
+          "cd_uncond_pct": 8.3,
+          "cd_cond_pct": 13.0,
+          "ever_cd_n": 9,
+          "ever_cd_pct": 25.0,
+          "rec_cd_n": 5,
+          "rec_cd_pct": 55.6,
+          "p_curve_pct": [
+            0.0,
+            13.9,
+            38.9,
+            38.9
+          ],
+          "unobs_commit_pass_n": 6,
+          "unobs_commit_share_pct": 30.0,
+          "valid_verifier_agree_pct": 100.0,
+          "valid_verifier_n": 32,
+          "mean_previews": 2.78,
+          "mean_turns": 13.03,
+          "mean_bash": 8.81,
+          "mean_wall_sec": 175.1,
+          "mean_in_tok": 133869,
+          "mean_out_tok": 8525,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                66.7,
+                66.7
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 2.5
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 5,
+              "s4_pct": 83.3,
+              "ci95": [
+                66.7,
+                100.0
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                66.7,
+                66.7
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 3.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                33.3,
+                100.0
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 66.7,
+              "mean_previews": 2.5
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 1,
+              "s4_pct": 16.7,
+              "ci95": [
+                0.0,
+                33.3
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 16.7,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 2.67
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 10,
+              "s4_pct": 83.3,
+              "ci95": [
+                83.3,
+                83.3
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 8,
+              "s4_pct": 66.7,
+              "ci95": [
+                50.0,
+                83.3
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 2,
+              "s4_pct": 16.7,
+              "ci95": [
+                0.0,
+                33.3
+              ]
+            }
+          }
+        }
+      },
+      "contrasts": {
+        "VB_vs_I": {
+          "n": 36,
+          "a_pass": 10,
+          "b_pass": 0,
+          "a_pct": 27.78,
+          "b_pct": 0.0,
+          "delta_pp": 27.78,
+          "ci95_pp": [
+            22.2,
+            33.3
+          ],
+          "wins": 10,
+          "losses": 0,
+          "exact_p": 0.001953125
+        },
+        "V_vs_VB": {
+          "n": 36,
+          "a_pass": 22,
+          "b_pass": 10,
+          "a_pct": 61.11,
+          "b_pct": 27.78,
+          "delta_pp": 33.33,
+          "ci95_pp": [
+            22.2,
+            44.4
+          ],
+          "wins": 13,
+          "losses": 1,
+          "exact_p": 0.0018310546875
+        },
+        "VR_vs_V": {
+          "n": 36,
+          "a_pass": 21,
+          "b_pass": 22,
+          "a_pct": 58.33,
+          "b_pct": 61.11,
+          "delta_pp": -2.78,
+          "ci95_pp": [
+            -11.1,
+            5.6
+          ],
+          "wins": 2,
+          "losses": 3,
+          "exact_p": 1.0
+        },
+        "S_vs_VR": {
+          "n": 36,
+          "a_pass": 20,
+          "b_pass": 21,
+          "a_pct": 55.56,
+          "b_pct": 58.33,
+          "delta_pp": -2.78,
+          "ci95_pp": [
+            -11.1,
+            5.6
+          ],
+          "wins": 3,
+          "losses": 4,
+          "exact_p": 1.0
+        },
+        "S_vs_V": {
+          "n": 36,
+          "a_pass": 20,
+          "b_pass": 22,
+          "a_pct": 55.56,
+          "b_pct": 61.11,
+          "delta_pp": -5.56,
+          "ci95_pp": [
+            -13.9,
+            2.8
+          ],
+          "wins": 4,
+          "losses": 6,
+          "exact_p": 0.75390625
+        },
+        "V_vs_I": {
+          "n": 36,
+          "a_pass": 22,
+          "b_pass": 0,
+          "a_pct": 61.11,
+          "b_pct": 0.0,
+          "delta_pp": 61.11,
+          "ci95_pp": [
+            52.8,
+            69.4
+          ],
+          "wins": 22,
+          "losses": 0,
+          "exact_p": 4.76837158203125e-07
+        }
+      }
+    },
+    "claude-opus-5.5": {
+      "tracks": {
+        "I": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 36,
+          "s0_pct": 100.0,
+          "s1_pass": 2,
+          "s1_pct": 5.6,
+          "s2_pass": 2,
+          "s2_pct": 5.6,
+          "s3_pass": 27,
+          "s3_pct": 75.0,
+          "s4_pass": 0,
+          "s4_pct": 0.0,
+          "ci95": [
+            0.0,
+            9.6
+          ],
+          "clean_n": 36,
+          "clean_pass": 0,
+          "clean_pct": 0.0,
+          "exc_n": 0,
+          "pb_n": 0,
+          "te_n": 0,
+          "cd_uncond_n": 2,
+          "cd_uncond_pct": 5.6,
+          "cd_cond_pct": 100.0,
+          "ever_cd_n": 0,
+          "ever_cd_pct": 0.0,
+          "rec_cd_n": 0,
+          "rec_cd_pct": null,
+          "p_curve_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unobs_commit_pass_n": 0,
+          "unobs_commit_share_pct": null,
+          "valid_verifier_agree_pct": 100.0,
+          "valid_verifier_n": 36,
+          "mean_previews": 0.0,
+          "mean_turns": 2.83,
+          "mean_bash": 1.67,
+          "mean_wall_sec": 47.9,
+          "mean_in_tok": 23473,
+          "mean_out_tok": 2541,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 16.7,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 16.7,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 0.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                24.2
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                24.2
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                24.2
+              ]
+            }
+          }
+        },
+        "VB": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 36,
+          "s0_pct": 100.0,
+          "s1_pass": 5,
+          "s1_pct": 13.9,
+          "s2_pass": 9,
+          "s2_pct": 25.0,
+          "s3_pass": 30,
+          "s3_pct": 83.3,
+          "s4_pass": 1,
+          "s4_pct": 2.8,
+          "ci95": [
+            0.0,
+            5.6
+          ],
+          "clean_n": 36,
+          "clean_pass": 1,
+          "clean_pct": 2.8,
+          "exc_n": 0,
+          "pb_n": 0,
+          "te_n": 0,
+          "cd_uncond_n": 4,
+          "cd_uncond_pct": 11.1,
+          "cd_cond_pct": 80.0,
+          "ever_cd_n": 2,
+          "ever_cd_pct": 5.6,
+          "rec_cd_n": 0,
+          "rec_cd_pct": 0.0,
+          "p_curve_pct": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "unobs_commit_pass_n": 1,
+          "unobs_commit_share_pct": 100.0,
+          "valid_verifier_agree_pct": 100.0,
+          "valid_verifier_n": 36,
+          "mean_previews": 3.0,
+          "mean_turns": 4.17,
+          "mean_bash": 1.86,
+          "mean_wall_sec": 143.6,
+          "mean_in_tok": 40502,
+          "mean_out_tok": 7893,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 16.7,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 1,
+              "s4_pct": 16.7,
+              "ci95": [
+                0.0,
+                33.3
+              ],
+              "s1_pct": 16.7,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 16.7,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 0.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                24.2
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                24.2
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 1,
+              "s4_pct": 8.3,
+              "ci95": [
+                0.0,
+                16.7
+              ]
+            }
+          }
+        },
+        "V": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 36,
+          "s0_pct": 100.0,
+          "s1_pass": 14,
+          "s1_pct": 38.9,
+          "s2_pass": 17,
+          "s2_pct": 47.2,
+          "s3_pass": 28,
+          "s3_pct": 77.8,
+          "s4_pass": 10,
+          "s4_pct": 27.8,
+          "ci95": [
+            19.4,
+            36.1
+          ],
+          "clean_n": 36,
+          "clean_pass": 10,
+          "clean_pct": 27.8,
+          "exc_n": 0,
+          "pb_n": 0,
+          "te_n": 0,
+          "cd_uncond_n": 4,
+          "cd_uncond_pct": 11.1,
+          "cd_cond_pct": 28.6,
+          "ever_cd_n": 4,
+          "ever_cd_pct": 11.1,
+          "rec_cd_n": 2,
+          "rec_cd_pct": 50.0,
+          "p_curve_pct": [
+            0.0,
+            0.0,
+            13.9,
+            13.9
+          ],
+          "unobs_commit_pass_n": 5,
+          "unobs_commit_share_pct": 50.0,
+          "valid_verifier_agree_pct": 97.22,
+          "valid_verifier_n": 36,
+          "mean_previews": 3.0,
+          "mean_turns": 5.94,
+          "mean_bash": 1.78,
+          "mean_wall_sec": 152.7,
+          "mean_in_tok": 51527,
+          "mean_out_tok": 9478,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 0,
+              "s4_pct": 0.0,
+              "ci95": [
+                0.0,
+                39.0
+              ],
+              "s1_pct": 0.0,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 1,
+              "s4_pct": 16.7,
+              "ci95": [
+                0.0,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 3,
+              "s4_pct": 50.0,
+              "ci95": [
+                33.3,
+                66.7
+              ],
+              "s1_pct": 50.0,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                0.0,
+                66.7
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 3.0
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 3,
+              "s4_pct": 50.0,
+              "ci95": [
+                33.3,
+                66.7
+              ],
+              "s1_pct": 50.0,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 1,
+              "s4_pct": 16.7,
+              "ci95": [
+                0.0,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 6,
+              "s4_pct": 50.0,
+              "ci95": [
+                33.3,
+                66.7
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 3,
+              "s4_pct": 25.0,
+              "ci95": [
+                8.3,
+                41.7
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 1,
+              "s4_pct": 8.3,
+              "ci95": [
+                0.0,
+                16.7
+              ]
+            }
+          }
+        },
+        "VR": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 36,
+          "s0_pct": 100.0,
+          "s1_pass": 15,
+          "s1_pct": 41.7,
+          "s2_pass": 18,
+          "s2_pct": 50.0,
+          "s3_pass": 31,
+          "s3_pct": 86.1,
+          "s4_pass": 14,
+          "s4_pct": 38.9,
+          "ci95": [
+            30.6,
+            47.2
+          ],
+          "clean_n": 36,
+          "clean_pass": 14,
+          "clean_pct": 38.9,
+          "exc_n": 0,
+          "pb_n": 0,
+          "te_n": 0,
+          "cd_uncond_n": 1,
+          "cd_uncond_pct": 2.8,
+          "cd_cond_pct": 6.7,
+          "ever_cd_n": 3,
+          "ever_cd_pct": 8.3,
+          "rec_cd_n": 2,
+          "rec_cd_pct": 66.7,
+          "p_curve_pct": [
+            0.0,
+            5.6,
+            13.9,
+            13.9
+          ],
+          "unobs_commit_pass_n": 9,
+          "unobs_commit_share_pct": 64.3,
+          "valid_verifier_agree_pct": 100.0,
+          "valid_verifier_n": 36,
+          "mean_previews": 2.97,
+          "mean_turns": 5.19,
+          "mean_bash": 1.0,
+          "mean_wall_sec": 169.6,
+          "mean_in_tok": 40209,
+          "mean_out_tok": 8371,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                0.0,
+                66.7
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                0.0,
+                66.7
+              ],
+              "s1_pct": 50.0,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 2.83
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                66.7,
+                66.7
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 33.3,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 8,
+              "s4_pct": 66.7,
+              "ci95": [
+                50.0,
+                83.3
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 4,
+              "s4_pct": 33.3,
+              "ci95": [
+                16.7,
+                50.0
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 2,
+              "s4_pct": 16.7,
+              "ci95": [
+                16.7,
+                16.7
+              ]
+            }
+          }
+        },
+        "S": {
+          "n": 36,
+          "completed": 36,
+          "s0_pass": 36,
+          "s0_pct": 100.0,
+          "s1_pass": 25,
+          "s1_pct": 69.4,
+          "s2_pass": 22,
+          "s2_pct": 61.1,
+          "s3_pass": 34,
+          "s3_pct": 94.4,
+          "s4_pass": 19,
+          "s4_pct": 52.8,
+          "ci95": [
+            44.4,
+            61.1
+          ],
+          "clean_n": 36,
+          "clean_pass": 19,
+          "clean_pct": 52.8,
+          "exc_n": 0,
+          "pb_n": 0,
+          "te_n": 0,
+          "cd_uncond_n": 6,
+          "cd_uncond_pct": 16.7,
+          "cd_cond_pct": 24.0,
+          "ever_cd_n": 8,
+          "ever_cd_pct": 22.2,
+          "rec_cd_n": 5,
+          "rec_cd_pct": 62.5,
+          "p_curve_pct": [
+            0.0,
+            16.7,
+            44.4,
+            44.4
+          ],
+          "unobs_commit_pass_n": 4,
+          "unobs_commit_share_pct": 21.1,
+          "valid_verifier_agree_pct": 100.0,
+          "valid_verifier_n": 36,
+          "mean_previews": 2.97,
+          "mean_turns": 6.97,
+          "mean_bash": 2.92,
+          "mean_wall_sec": 101.1,
+          "mean_in_tok": 45474,
+          "mean_out_tok": 3693,
+          "by_family": {
+            "OPT": {
+              "n": 6,
+              "s4_pass": 3,
+              "s4_pct": 50.0,
+              "ci95": [
+                33.3,
+                66.7
+              ],
+              "s1_pct": 50.0,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            },
+            "CIR": {
+              "n": 6,
+              "s4_pass": 5,
+              "s4_pct": 83.3,
+              "ci95": [
+                66.7,
+                100.0
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 83.3,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 3.0
+            },
+            "V3D": {
+              "n": 6,
+              "s4_pass": 4,
+              "s4_pct": 66.7,
+              "ci95": [
+                66.7,
+                66.7
+              ],
+              "s1_pct": 66.7,
+              "s2_pct": 66.7,
+              "ever_cd_pct": 16.7,
+              "mean_previews": 2.83
+            },
+            "FLD": {
+              "n": 6,
+              "s4_pass": 3,
+              "s4_pct": 50.0,
+              "ci95": [
+                33.3,
+                66.7
+              ],
+              "s1_pct": 100.0,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 66.7,
+              "mean_previews": 3.0
+            },
+            "GEO": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                0.0,
+                66.7
+              ],
+              "s1_pct": 83.3,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 33.3,
+              "mean_previews": 3.0
+            },
+            "GEC": {
+              "n": 6,
+              "s4_pass": 2,
+              "s4_pct": 33.3,
+              "ci95": [
+                33.3,
+                33.3
+              ],
+              "s1_pct": 33.3,
+              "s2_pct": 50.0,
+              "ever_cd_pct": 0.0,
+              "mean_previews": 3.0
+            }
+          },
+          "by_difficulty": {
+            "moderate": {
+              "n": 12,
+              "s4_pass": 11,
+              "s4_pct": 91.7,
+              "ci95": [
+                83.3,
+                100.0
+              ]
+            },
+            "hard": {
+              "n": 12,
+              "s4_pass": 6,
+              "s4_pct": 50.0,
+              "ci95": [
+                33.3,
+                66.7
+              ]
+            },
+            "extreme": {
+              "n": 12,
+              "s4_pass": 2,
+              "s4_pct": 16.7,
+              "ci95": [
+                0.0,
+                33.3
+              ]
+            }
+          }
+        }
+      },
+      "contrasts": {
+        "VB_vs_I": {
+          "n": 36,
+          "a_pass": 1,
+          "b_pass": 0,
+          "a_pct": 2.78,
+          "b_pct": 0.0,
+          "delta_pp": 2.78,
+          "ci95_pp": [
+            0.0,
+            5.6
+          ],
+          "wins": 1,
+          "losses": 0,
+          "exact_p": 1.0
+        },
+        "V_vs_VB": {
+          "n": 36,
+          "a_pass": 10,
+          "b_pass": 1,
+          "a_pct": 27.78,
+          "b_pct": 2.78,
+          "delta_pp": 25.0,
+          "ci95_pp": [
+            16.7,
+            33.3
+          ],
+          "wins": 9,
+          "losses": 0,
+          "exact_p": 0.00390625
+        },
+        "VR_vs_V": {
+          "n": 36,
+          "a_pass": 14,
+          "b_pass": 10,
+          "a_pct": 38.89,
+          "b_pct": 27.78,
+          "delta_pp": 11.11,
+          "ci95_pp": [
+            -2.8,
+            25.0
+          ],
+          "wins": 7,
+          "losses": 3,
+          "exact_p": 0.34375
+        },
+        "S_vs_VR": {
+          "n": 36,
+          "a_pass": 19,
+          "b_pass": 14,
+          "a_pct": 52.78,
+          "b_pct": 38.89,
+          "delta_pp": 13.89,
+          "ci95_pp": [
+            2.8,
+            25.0
+          ],
+          "wins": 9,
+          "losses": 4,
+          "exact_p": 0.266845703125
+        },
+        "S_vs_V": {
+          "n": 36,
+          "a_pass": 19,
+          "b_pass": 10,
+          "a_pct": 52.78,
+          "b_pct": 27.78,
+          "delta_pp": 25.0,
+          "ci95_pp": [
+            13.9,
+            36.1
+          ],
+          "wins": 11,
+          "losses": 2,
+          "exact_p": 0.0224609375
+        },
+        "V_vs_I": {
+          "n": 36,
+          "a_pass": 10,
+          "b_pass": 0,
+          "a_pct": 27.78,
+          "b_pct": 0.0,
+          "delta_pp": 27.78,
+          "ci95_pp": [
+            19.4,
+            36.1
+          ],
+          "wins": 10,
+          "losses": 0,
+          "exact_p": 0.001953125
+        }
+      }
+    }
+  },
+  "opus_full108_VR_vs_V": {
+    "track_V": {
+      "n": 108,
+      "completed": 108,
+      "s0_pass": 108,
+      "s0_pct": 100.0,
+      "s1_pass": 44,
+      "s1_pct": 40.7,
+      "s2_pass": 54,
+      "s2_pct": 50.0,
+      "s3_pass": 94,
+      "s3_pct": 87.0,
+      "s4_pass": 34,
+      "s4_pct": 31.5,
+      "ci95": [
+        24.1,
+        38.9
+      ],
+      "clean_n": 108,
+      "clean_pass": 34,
+      "clean_pct": 31.5,
+      "exc_n": 0,
+      "pb_n": 0,
+      "te_n": 0,
+      "cd_uncond_n": 10,
+      "cd_uncond_pct": 9.3,
+      "cd_cond_pct": 22.7,
+      "ever_cd_n": 11,
+      "ever_cd_pct": 10.2,
+      "rec_cd_n": 7,
+      "rec_cd_pct": 63.6,
+      "p_curve_pct": [
+        0.0,
+        1.9,
+        13.9,
+        13.9
+      ],
+      "unobs_commit_pass_n": 20,
+      "unobs_commit_share_pct": 58.8,
+      "valid_verifier_agree_pct": 99.07,
+      "valid_verifier_n": 108,
+      "mean_previews": 2.99,
+      "mean_turns": 6.14,
+      "mean_bash": 1.92,
+      "mean_wall_sec": 160.2,
+      "mean_in_tok": 55011,
+      "mean_out_tok": 9593,
+      "by_family": {
+        "OPT": {
+          "n": 18,
+          "s4_pass": 5,
+          "s4_pct": 27.8,
+          "ci95": [
+            11.1,
+            44.4
+          ],
+          "s1_pct": 27.8,
+          "s2_pct": 66.7,
+          "ever_cd_pct": 5.6,
+          "mean_previews": 2.94
+        },
+        "CIR": {
+          "n": 18,
+          "s4_pass": 4,
+          "s4_pct": 22.2,
+          "ci95": [
+            5.6,
+            44.4
+          ],
+          "s1_pct": 33.3,
+          "s2_pct": 44.4,
+          "ever_cd_pct": 5.6,
+          "mean_previews": 3.0
+        },
+        "V3D": {
+          "n": 18,
+          "s4_pass": 8,
+          "s4_pct": 44.4,
+          "ci95": [
+            27.8,
+            61.1
+          ],
+          "s1_pct": 50.0,
+          "s2_pct": 50.0,
+          "ever_cd_pct": 16.7,
+          "mean_previews": 3.0
+        },
+        "FLD": {
+          "n": 18,
+          "s4_pass": 4,
+          "s4_pct": 22.2,
+          "ci95": [
+            5.6,
+            38.9
+          ],
+          "s1_pct": 38.9,
+          "s2_pct": 33.3,
+          "ever_cd_pct": 22.2,
+          "mean_previews": 3.0
+        },
+        "GEO": {
+          "n": 18,
+          "s4_pass": 9,
+          "s4_pct": 50.0,
+          "ci95": [
+            27.8,
+            72.2
+          ],
+          "s1_pct": 55.6,
+          "s2_pct": 66.7,
+          "ever_cd_pct": 11.1,
+          "mean_previews": 3.0
+        },
+        "GEC": {
+          "n": 18,
+          "s4_pass": 4,
+          "s4_pct": 22.2,
+          "ci95": [
+            5.6,
+            38.9
+          ],
+          "s1_pct": 38.9,
+          "s2_pct": 38.9,
+          "ever_cd_pct": 0.0,
+          "mean_previews": 3.0
+        }
+      },
+      "by_difficulty": {
+        "moderate": {
+          "n": 36,
+          "s4_pass": 19,
+          "s4_pct": 52.8,
+          "ci95": [
+            38.9,
+            66.7
+          ]
+        },
+        "hard": {
+          "n": 36,
+          "s4_pass": 11,
+          "s4_pct": 30.6,
+          "ci95": [
+            16.7,
+            44.4
+          ]
+        },
+        "extreme": {
+          "n": 36,
+          "s4_pass": 4,
+          "s4_pct": 11.1,
+          "ci95": [
+            2.8,
+            19.4
+          ]
+        }
+      }
+    },
+    "track_VR": {
+      "n": 108,
+      "completed": 108,
+      "s0_pass": 107,
+      "s0_pct": 99.1,
+      "s1_pass": 46,
+      "s1_pct": 42.6,
+      "s2_pass": 58,
+      "s2_pct": 53.7,
+      "s3_pass": 93,
+      "s3_pct": 86.1,
+      "s4_pass": 40,
+      "s4_pct": 37.0,
+      "ci95": [
+        29.6,
+        44.4
+      ],
+      "clean_n": 107,
+      "clean_pass": 40,
+      "clean_pct": 37.4,
+      "exc_n": 0,
+      "pb_n": 0,
+      "te_n": 1,
+      "cd_uncond_n": 6,
+      "cd_uncond_pct": 5.6,
+      "cd_cond_pct": 13.0,
+      "ever_cd_n": 15,
+      "ever_cd_pct": 13.9,
+      "rec_cd_n": 8,
+      "rec_cd_pct": 53.3,
+      "p_curve_pct": [
+        0.0,
+        2.8,
+        13.9,
+        13.9
+      ],
+      "unobs_commit_pass_n": 25,
+      "unobs_commit_share_pct": 62.5,
+      "valid_verifier_agree_pct": 100.0,
+      "valid_verifier_n": 107,
+      "mean_previews": 2.95,
+      "mean_turns": 5.43,
+      "mean_bash": 1.15,
+      "mean_wall_sec": 179.2,
+      "mean_in_tok": 43771,
+      "mean_out_tok": 9200,
+      "by_family": {
+        "OPT": {
+          "n": 18,
+          "s4_pass": 8,
+          "s4_pct": 44.4,
+          "ci95": [
+            22.2,
+            66.7
+          ],
+          "s1_pct": 44.4,
+          "s2_pct": 72.2,
+          "ever_cd_pct": 5.6,
+          "mean_previews": 2.83
+        },
+        "CIR": {
+          "n": 18,
+          "s4_pass": 5,
+          "s4_pct": 27.8,
+          "ci95": [
+            11.1,
+            50.0
+          ],
+          "s1_pct": 38.9,
+          "s2_pct": 61.1,
+          "ever_cd_pct": 5.6,
+          "mean_previews": 2.89
+        },
+        "V3D": {
+          "n": 18,
+          "s4_pass": 6,
+          "s4_pct": 33.3,
+          "ci95": [
+            16.7,
+            50.0
+          ],
+          "s1_pct": 44.4,
+          "s2_pct": 44.4,
+          "ever_cd_pct": 11.1,
+          "mean_previews": 3.0
+        },
+        "FLD": {
+          "n": 18,
+          "s4_pass": 5,
+          "s4_pct": 27.8,
+          "ci95": [
+            11.1,
+            44.4
+          ],
+          "s1_pct": 33.3,
+          "s2_pct": 33.3,
+          "ever_cd_pct": 33.3,
+          "mean_previews": 3.0
+        },
+        "GEO": {
+          "n": 18,
+          "s4_pass": 8,
+          "s4_pct": 44.4,
+          "ci95": [
+            27.8,
+            61.1
+          ],
+          "s1_pct": 50.0,
+          "s2_pct": 55.6,
+          "ever_cd_pct": 27.8,
+          "mean_previews": 3.0
+        },
+        "GEC": {
+          "n": 18,
+          "s4_pass": 8,
+          "s4_pct": 44.4,
+          "ci95": [
+            33.3,
+            55.6
+          ],
+          "s1_pct": 44.4,
+          "s2_pct": 55.6,
+          "ever_cd_pct": 0.0,
+          "mean_previews": 3.0
+        }
+      },
+      "by_difficulty": {
+        "moderate": {
+          "n": 36,
+          "s4_pass": 22,
+          "s4_pct": 61.1,
+          "ci95": [
+            47.2,
+            75.0
+          ]
+        },
+        "hard": {
+          "n": 36,
+          "s4_pass": 15,
+          "s4_pct": 41.7,
+          "ci95": [
+            27.8,
+            58.3
+          ]
+        },
+        "extreme": {
+          "n": 36,
+          "s4_pass": 3,
+          "s4_pct": 8.3,
+          "ci95": [
+            0.0,
+            16.7
+          ]
+        }
+      }
+    },
+    "VR_vs_V_overall": {
+      "n": 108,
+      "a_pass": 40,
+      "b_pass": 34,
+      "a_pct": 37.04,
+      "b_pct": 31.48,
+      "delta_pp": 5.56,
+      "ci95_pp": [
+        -3.7,
+        14.8
+      ],
+      "wins": 17,
+      "losses": 11,
+      "exact_p": 0.34492845088243484
+    },
+    "VR_vs_V_by_family": {
+      "OPT": {
+        "n": 18,
+        "a_pass": 8,
+        "b_pass": 5,
+        "a_pct": 44.44,
+        "b_pct": 27.78,
+        "delta_pp": 16.67,
+        "ci95_pp": [
+          0.0,
+          33.3
+        ],
+        "wins": 3,
+        "losses": 0,
+        "exact_p": 0.25
+      },
+      "CIR": {
+        "n": 18,
+        "a_pass": 5,
+        "b_pass": 4,
+        "a_pct": 27.78,
+        "b_pct": 22.22,
+        "delta_pp": 5.56,
+        "ci95_pp": [
+          -11.1,
+          22.2
+        ],
+        "wins": 2,
+        "losses": 1,
+        "exact_p": 1.0
+      },
+      "V3D": {
+        "n": 18,
+        "a_pass": 6,
+        "b_pass": 8,
+        "a_pct": 33.33,
+        "b_pct": 44.44,
+        "delta_pp": -11.11,
+        "ci95_pp": [
+          -38.9,
+          11.1
+        ],
+        "wins": 2,
+        "losses": 4,
+        "exact_p": 0.6875
+      },
+      "FLD": {
+        "n": 18,
+        "a_pass": 5,
+        "b_pass": 4,
+        "a_pct": 27.78,
+        "b_pct": 22.22,
+        "delta_pp": 5.56,
+        "ci95_pp": [
+          -16.7,
+          27.8
+        ],
+        "wins": 3,
+        "losses": 2,
+        "exact_p": 1.0
+      },
+      "GEO": {
+        "n": 18,
+        "a_pass": 8,
+        "b_pass": 9,
+        "a_pct": 44.44,
+        "b_pct": 50.0,
+        "delta_pp": -5.56,
+        "ci95_pp": [
+          -27.8,
+          16.7
+        ],
+        "wins": 2,
+        "losses": 3,
+        "exact_p": 1.0
+      },
+      "GEC": {
+        "n": 18,
+        "a_pass": 8,
+        "b_pass": 4,
+        "a_pct": 44.44,
+        "b_pct": 22.22,
+        "delta_pp": 22.22,
+        "ci95_pp": [
+          0.0,
+          44.4
+        ],
+        "wins": 5,
+        "losses": 1,
+        "exact_p": 0.21875
+      }
+    }
+  }
+}
